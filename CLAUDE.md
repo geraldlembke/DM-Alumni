@@ -2,6 +2,10 @@
 
 > Built with the AI Engineering Kit — a spec-driven workflow for your coding agent.
 
+## Projektkontext
+
+Ich bin Studiengangsleiter für die MMK Studis der digitalen Medien. Mein Ziel ist es, lebenslang Kontakt mit den Alumnis zu halten und wieder aufzubauen.
+
 <!-- AI-ENG-KIT:START (managed — do not edit by hand; refreshed by /verify-setup) -->
 ## AI Engineering Workflow
 
