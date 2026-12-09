@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "description": "Built with the AI Engineering Kit — a spec-driven Claude Code workflow on Next.js + Supabase",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-{
-  "scripts": {
+
+
+"scripts": {
+  "dev": "next dev",
+  "build": "next build --webpack",
+  "start": "next start"
+}
+
+  
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start"
