@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "meine-app",
-  description: "Built with the AI Engineering Kit",
+  title: "MMK Alumni",
+  description:
+    "Das Alumni-Netzwerk des Studiengangs Digitale Medien (MMK) – lebenslang in Kontakt bleiben.",
 };
 
 export default function RootLayout({
@@ -12,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="de">
       <body className="antialiased">
         {children}
       </body>
