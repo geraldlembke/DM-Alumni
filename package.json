@@ -1,24 +1,13 @@
 {
   "name": "meine-app",
   "version": "0.1.0",
-  "description": "Built with the AI Engineering Kit — a spec-driven Claude Code workflow on Next.js + Supabase",
+  "description": "Built with the AI Engineering Kit - a spec-driven Claude Code workflow on Next.js + Supabase",
   "private": true,
-
-
-"scripts": {
-  "dev": "next dev",
-  "build": "next build --webpack",
-  "start": "next start"
-}
-
-  
+  "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "next start"
-  }
-}
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --pass-with-no-tests",
@@ -49,8 +38,8 @@
     "@radix-ui/react-slot": "^1.2.4",
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tabs": "^1.1.13",
-    "@radix-ui/react-toast": "^1.2.15",
-    "@radix-ui/react-tooltip": "^1.2.8",
+    "@radix-ui/react-toast": "^1.1.15",
+    "@radix-ui/react-toggle": "^1.2.8",
     "@supabase/ssr": "^0.12.6",
     "@supabase/supabase-js": "^2.39.3",
     "class-variance-authority": "^0.7.1",
@@ -69,7 +58,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^20",
