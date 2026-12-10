@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschlag C · Jahrgang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rot: #E2001A;
+    --rot-dunkel: #B30015;
+    --grau: #4F5A61;
+    --hellgrau: #E9EBEC;
+    --linie: #D6DADC;
+    --text: #15191C;
+    --text-leise: #4F5A61;
+    --akzent: #FF8A1F;
+    --radius: 0px;
+    --font: "Manrope", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--text); font: 400 16px/1.6 var(--font); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { letter-spacing: -0.035em; line-height: 1; font-weight: 800; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+
+  .pbar { border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .pbar .wrap { display: flex; gap: 20px; align-items: center; height: 44px; overflow-x: auto; white-space: nowrap; }
+  .pbar a { color: var(--text-leise); text-decoration: none; }
+  .pbar a[aria-current] { color: var(--text); font-weight: 700; }
+
+  /* Styleguide */
+  .sg { padding: 56px 0 80px; }
+  .sg-top { display: grid; gap: 24px; border-bottom: 3px solid var(--text); padding-bottom: 32px; }
+  @media (min-width: 900px) { .sg-top { grid-template-columns: 1fr 2fr; align-items: end; } }
+  .sg h1 { font-size: clamp(48px, 9vw, 120px); }
+  .sg .lead { color: var(--text-leise); max-width: 56ch; font-size: 17px; }
+  .sect { display: grid; gap: 20px; padding: 32px 0; border-bottom: 1px solid var(--linie); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .sect { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } }
+  .tscale span { overflow-wrap: anywhere; }
+  .comp-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)) !important; }
+  .sect > header { display: flex; gap: 12px; align-items: baseline; }
+  .sect > header h2 { font-size: 26px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0; border: 1px solid var(--text); }
+  .sw { min-height: 150px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; border-right: 1px solid var(--text); }
+  .sw:last-child { border-right: 0; }
+  .sw strong { font-size: 15px; }
+  .note { font-size: 13px; color: var(--text-leise); margin-top: 12px; }
+
+  .tscale > div { display: grid; grid-template-columns: 80px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hellgrau); }
+
+  .comp-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); border-top: 1px solid var(--text); border-left: 1px solid var(--text); }
+  .comp { padding: 20px; border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); }
+  .comp h3 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-leise); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .btn { font: 700 15px/1 var(--font); height: 48px; padding: 0 22px; border: 2px solid var(--text); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; background: #fff; color: var(--text); transition: box-shadow .15s, transform .15s; }
+  .btn:hover { box-shadow: 4px 4px 0 var(--text); transform: translate(-2px, -2px); }
+  .btn:active { box-shadow: none; transform: none; }
+  .btn-primary { background: var(--rot); border-color: var(--rot); color: #fff; }
+  .btn-primary:hover { box-shadow: 4px 4px 0 var(--text); }
+  .btn-dark { background: var(--text); color: #fff; }
+  .btn-dark:hover { box-shadow: 4px 4px 0 var(--akzent); }
+  .btn-link { border: 0; padding: 0; height: auto; background: none; border-bottom: 2px solid var(--rot); padding-bottom: 2px; }
+  .btn-link:hover { box-shadow: none; transform: none; color: var(--rot); }
+
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 5px 8px; border: 1px solid var(--text); display: inline-block; line-height: 1; }
+  .l-mmk { background: var(--text); color: #fff; }
+  .l-mpg { background: var(--hellgrau); border-color: var(--hellgrau); }
+  .l-demo { background: var(--akzent); border-color: var(--akzent); color: var(--text); }
+  .l-rot { background: var(--rot); border-color: var(--rot); color: #fff; }
+
+  .field label { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .field label em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--text-leise); }
+  .field input { width: 100%; height: 48px; border: 0; border-bottom: 2px solid var(--text); background: var(--hellgrau); padding: 0 12px; font: inherit; }
+  .field input:focus { outline: none; border-bottom-color: var(--akzent); background: #FFF3E8; }
+  .field.err input { border-bottom-color: var(--rot); }
+  .field .msg { font-size: 13px; color: var(--rot-dunkel); margin-top: 6px; font-weight: 600; }
+
+  .toast { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 16px; background: var(--akzent); font-size: 14px; border: 2px solid var(--text); box-shadow: 4px 4px 0 var(--text); }
+
+  .navline { display: flex; gap: 0; border: 2px solid var(--text); width: fit-content; }
+  .navline a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-right: 2px solid var(--text); }
+  .navline a:last-child { border-right: 0; }
+  .navline a[aria-current] { background: var(--text); color: #fff; }
+
+  .entry { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; }
+  .initials { width: 56px; height: 56px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; background: var(--grau); }
+  .entry b { display: block; font-size: 16px; }
+  .entry small { color: var(--text-leise); }
+
+  /* ---------- Example page ---------- */
+  .divider { background: var(--akzent); padding: 14px 0; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); }
+
+  .mast { border-bottom: 2px solid var(--text); }
+  .mast .wrap { display: flex; align-items: center; gap: 24px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -.02em; }
+  .logo svg { width: 38px; height: 38px; }
+  .mast nav { display: none; gap: 28px; font-weight: 700; font-size: 15px; }
+  .mast nav a { text-decoration: none; }
+  .mast nav a:hover { color: var(--rot); }
+  .mast .actions { margin-left: auto; display: flex; gap: 10px; }
+  @media (min-width: 960px) { .mast nav { display: flex; } }
+  @media (max-width: 520px) { .mast .actions .btn:not(.btn-primary) { display: none; } }
+
+  .hero { padding: 48px 0 0; }
+  .hero-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--text); }
+  .hero h1 { font-size: clamp(54px, 12.5vw, 184px); letter-spacing: -0.06em; line-height: .86; padding: 28px 0 32px; }
+  .hero h1 .r { color: var(--rot); }
+  .hero h1 .o { -webkit-text-stroke: 2px var(--text); color: transparent; }
+  .hero-foot { display: grid; gap: 24px; padding-bottom: 48px; }
+  @media (min-width: 900px) { .hero-foot { grid-template-columns: 1fr 1fr 1fr; align-items: start; } }
+  .hero-foot p { font-size: 18px; max-width: 40ch; }
+  .stat { border-left: 3px solid var(--rot); padding-left: 14px; }
+  .stat b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+
+  .years { border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); overflow-x: auto; }
+  .yr { padding: 18px 14px 16px; border-right: 1px solid var(--text); text-decoration: none; display: grid; gap: 6px; min-height: 150px; align-content: space-between; transition: background .15s; }
+  .yr:hover { background: var(--hellgrau); }
+  .yr b { font-size: 34px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .yr .bar { height: 6px; background: var(--hellgrau); position: relative; }
+  .yr .bar i { position: absolute; inset: 0 auto 0 0; background: var(--text); }
+  .yr.now { background: var(--rot); color: #fff; }
+  .yr.now .bar { background: rgba(255,255,255,.3); }
+  .yr.now .bar i { background: #fff; }
+
+  .cols { display: grid; gap: 0; padding: 72px 0; }
+  @media (min-width: 900px) { .cols { grid-template-columns: repeat(3, 1fr); } .col + .col { border-left: 1px solid var(--text); } }
+  .col { padding: 24px 0; border-top: 1px solid var(--text); }
+  @media (min-width: 900px) { .col { padding: 0 28px; border-top: 0; } .col:first-child { padding-left: 0; } .col:last-child { padding-right: 0; } }
+  .col h2 { font-size: 38px; margin: 10px 0 20px; }
+  .col ul { list-style: none; padding: 0; }
+  .col li { padding: 14px 0; border-top: 1px solid var(--linie); }
+  .col li a { text-decoration: none; display: grid; gap: 2px; }
+  .col li a:hover b { color: var(--rot); }
+  .col li small { color: var(--text-leise); }
+
+  .quote { background: var(--text); color: #fff; }
+  .quote .wrap { padding-top: 80px; padding-bottom: 80px; display: grid; gap: 32px; }
+  @media (min-width: 900px) { .quote .wrap { grid-template-columns: 220px 1fr; } }
+  .quote blockquote { font-size: clamp(30px, 4.8vw, 62px); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+  .quote blockquote mark { background: var(--akzent); color: var(--text); padding: 0 .1em; }
+  .quote .who { color: #BAC2C7; margin-top: 24px; }
+  .portrait { width: 160px; height: 200px; position: relative; }
+  .portrait i { position: absolute; transform: skewY(-12deg); }
+  .portrait .a { inset: 20px 60px 0 0; background: var(--rot); }
+  .portrait .b { inset: 0 0 30px 50px; background: var(--grau); mix-blend-mode: screen; opacity: .85; }
+
+  .join .wrap { padding-top: 80px; padding-bottom: 80px; display: grid; gap: 32px; }
+  @media (min-width: 900px) { .join .wrap { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+  .join h2 { font-size: clamp(40px, 7vw, 96px); letter-spacing: -.05em; }
+  .join form { display: grid; gap: 14px; }
+
+  footer { border-top: 2px solid var(--text); }
+  footer .wrap { padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; }
+  footer nav { display: flex; gap: 20px; font-weight: 700; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="pbar"><div class="wrap">
+  <b>Corporate-Design-Vorschläge</b>
+  <a href="index.html">Übersicht</a>
+  <a href="vorschlag-a-signal.html">A · Signal</a>
+  <a href="vorschlag-b-fokus.html">B · Fokus</a>
+  <a href="vorschlag-c-jahrgang.html" aria-current="page">C · Jahrgang</a>
+</div></div>
+
+<!-- ================= STYLEGUIDE ================= -->
+<section class="sg"><div class="wrap">
+  <div class="sg-top">
+    <div><span class="mono">Vorschlag C</span><h1>Jahr&shy;gang.</h1></div>
+    <p class="lead">Editorial wie ein Magazin: harte Kanten, dicke Linien, riesige Zahlen. Kein Radius, keine weichen Schatten – stattdessen versetzte Schlagschatten beim Hover. Das Jahr des Abschlusses wird zum zentralen Gestaltungselement. Orange ist der Akzent für Hinweise und Hervorhebungen.</p>
+  </div>
+
+  <div class="sect">
+    <header><span class="mono">01</span><h2>Farben</h2></header>
+    <div>
+      <div class="swatches">
+        <div class="sw" style="background:var(--rot);color:#fff"><strong>Rot</strong><span>#E2001A<br>Marke, Hauptaktion</span></div>
+        <div class="sw" style="background:var(--text);color:#fff"><strong>Graphit</strong><span>#15191C<br>Text, Linien, Flächen</span></div>
+        <div class="sw" style="background:var(--grau);color:#fff"><strong>Grau</strong><span>#4F5A61<br>Nebentext, Bilder</span></div>
+        <div class="sw" style="background:var(--hellgrau)"><strong>Hellgrau</strong><span>#E9EBEC<br>Felder, Hover</span></div>
+        <div class="sw" style="background:var(--akzent)"><strong>Akzent Orange</strong><span>#FF8A1F<br>Hinweis, Demo, Fokus</span></div>
+        <div class="sw" style="background:#fff"><strong>Weiß</strong><span>#FFFFFF<br>Hintergrund</span></div>
+      </div>
+      <p class="note">Orange nur als Fläche hinter Graphit-Text, nie als Schrift auf Weiß. Rot und Orange berühren sich nie direkt – immer Graphit oder Weiß dazwischen.</p>
+    </div>
+  </div>
+
+  <div class="sect">
+    <header><span class="mono">02</span><h2>Schrift</h2></header>
+    <div class="tscale">
+      <div><span class="mono">Display</span><span style="font-size:64px;font-weight:800;letter-spacing:-.06em;line-height:.9">Manrope 800</span></div>
+      <div><span class="mono">H2 · 38</span><span style="font-size:38px;font-weight:800;letter-spacing:-.035em">Jahrgang 2019</span></div>
+      <div><span class="mono">H3 · 20</span><span style="font-size:20px;font-weight:700">Werkstudent*in Social Media</span></div>
+      <div><span class="mono">Text · 16</span><span>Manrope 400 für Fließtext – geometrisch, aber warm. Gut lesbar in langen Alumni-Stories.</span></div>
+      <div><span class="mono">Meta · 12</span><span class="mono">JetBrains Mono für Labels, Zahlen &amp; Daten</span></div>
+    </div>
+  </div>
+
+  <div class="sect">
+    <header><span class="mono">03</span><h2>Komponenten</h2></header>
+    <div class="comp-grid">
+      <div class="comp"><h3>Buttons</h3><div class="row"><a class="btn btn-primary" href="#">Profil anlegen</a><a class="btn btn-dark" href="#">Jobs finden</a><a class="btn" href="#">Abbrechen</a><a class="btn btn-link" href="#">Alle Stories</a></div></div>
+      <div class="comp"><h3>Labels</h3><div class="row"><span class="label l-mmk">MMK</span><span class="label l-mpg">MPG</span><span class="label">'19</span><span class="label l-rot">Neu</span><span class="label l-demo">Demo</span></div></div>
+      <div class="comp"><h3>Navigation</h3><nav class="navline" aria-label="Beispiel"><a href="#" aria-current="page">Dashboard</a><a href="#">Netzwerk</a><a href="#">Jobs</a></nav></div>
+      <div class="comp"><h3>Formularfeld</h3><div class="field"><label for="c1">E-Mail <em>Pflicht</em></label><input id="c1" placeholder="z. B. lea.mueller@web.de"></div></div>
+      <div class="comp"><h3>Fehlerzustand</h3><div class="field err"><label for="c2">E-Mail <em>Pflicht</em></label><input id="c2" value="lea.mueller@" aria-invalid="true"><p class="msg">Bitte gib eine gültige E-Mail-Adresse ein.</p></div></div>
+      <div class="comp"><h3>Erfolgsmeldung</h3><div class="toast" role="status"><b aria-hidden="true">✓</b><span><b>Profil angelegt.</b> Willkommen im Jahrgang!</span></div></div>
+      <div class="comp"><h3>Personen-Eintrag</h3><div class="entry"><span class="initials" style="background:var(--rot)">LM</span><div><b>Lea Müller</b><small>UX Designerin · <span class="mono">MMK '19</span></small></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"><div class="wrap"><span class="mono">Beispielseite · Öffentliche Startseite</span></div></div>
+
+<!-- ================= EXAMPLE PAGE ================= -->
+<header class="mast"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 16 L16 10 V36 L2 40Z" fill="#E2001A"/><path d="M12 12 L38 2 V28 L12 38Z" fill="#4F5A61" style="mix-blend-mode:multiply"/></svg>Alumni MMK/MPG</a>
+  <nav aria-label="Hauptnavigation"><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a><a href="#">FAQ</a></nav>
+  <div class="actions"><a class="btn" href="#">Anmelden</a><a class="btn btn-primary" href="#">Mitmachen</a></div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="hero-meta"><span class="mono">DHBW Mannheim · Medien &amp; Kommunikation</span><span class="mono">Ausgabe 2026</span></div>
+    <h1>Einmal <span class="r">DHBW</span>,<br>immer <span class="o">Jahrgang.</span></h1>
+    <div class="hero-foot">
+      <p>Das Netzwerk für Studis und Alumni aus MMK und MPG. Für alle, die wissen wollen, was aus den anderen geworden ist – und was aus ihnen selbst werden kann.</p>
+      <div class="stat"><b>12</b><span>Jahrgänge an einem Ort <span class="label l-demo">Demo</span></span></div>
+      <div class="row"><a class="btn btn-primary" href="#">Profil anlegen</a><a class="btn btn-link" href="#">Erst mal stöbern</a></div>
+    </div>
+  </div>
+  <nav class="years" aria-label="Jahrgänge (Demo)">
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2016</b><span class="bar"><i style="width:40%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2017</b><span class="bar"><i style="width:55%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2018</b><span class="bar"><i style="width:62%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2019</b><span class="bar"><i style="width:80%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2020</b><span class="bar"><i style="width:48%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2021</b><span class="bar"><i style="width:66%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2022</b><span class="bar"><i style="width:72%"></i></span></a>
+    <a class="yr" href="#"><span class="mono">Jahrgang</span><b>2023</b><span class="bar"><i style="width:58%"></i></span></a>
+    <a class="yr now" href="#"><span class="mono">Studis jetzt</span><b>2027</b><span class="bar"><i style="width:90%"></i></span></a>
+  </nav>
+  </section>
+
+  <div class="wrap"><section class="cols">
+    <div class="col">
+      <span class="label l-mmk">Netzwerk</span>
+      <h2>Wer ist wo?</h2>
+      <ul>
+        <li><div class="entry"><span class="initials" style="background:var(--rot)">LM</span><div><b>Lea Müller</b><small>UX Designerin, Mannheim · <span class="mono">MMK '19</span></small></div></div></li>
+        <li><div class="entry"><span class="initials">TK</span><div><b>Tom Krause</b><small>PR-Berater, Heidelberg · <span class="mono">MPG '16</span></small></div></div></li>
+        <li><div class="entry"><span class="initials" style="background:var(--text)">SA</span><div><b>Selin Arslan</b><small>Studentin · <span class="mono">MMK '27</span></small></div></div></li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn btn-link" href="#">Mitglieder &amp; Karte</a></p>
+    </div>
+    <div class="col">
+      <span class="label l-rot">Jobbörse</span>
+      <h2>Frisch rein.</h2>
+      <ul>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Teilzeit · Mannheim</span><b>Werkstudent*in Social Media</b><small>Agentur Kreativkopf</small></a></li>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Praktikum · Heidelberg</span><b>Unternehmenskommunikation</b><small>Stadtwerke</small></a></li>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Vollzeit · Remote</span><b>Junior Content Producer</b><small>Verlagsgruppe</small></a></li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn btn-link" href="#">Alle Jobs</a> <span class="label l-demo">Demo</span></p>
+    </div>
+    <div class="col">
+      <span class="label l-mpg">Wissen &amp; Insights</span>
+      <h2>Gelernt, geteilt.</h2>
+      <ul>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Alumni-Story · 6 Min.</span><b>Vom Praxissemester zur Teamleitung</b></a></li>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Tipp · 4 Min.</span><b>Portfolio für Agenturen: Was wirklich zählt</b></a></li>
+        <li><a href="#"><span class="mono" style="color:var(--text-leise)">Einblick · 5 Min.</span><b>Ein Tag in der Pressestelle</b></a></li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn btn-link" href="#">Alle Beiträge</a></p>
+    </div>
+  </section></div>
+
+  <section class="quote"><div class="wrap">
+    <div class="portrait" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+    <div>
+      <span class="label l-demo">Alumni-Story · Demo</span>
+      <blockquote style="margin-top:20px">„Mein erster Job kam über eine Nachricht von jemandem, der <mark>drei Jahrgänge</mark> über mir war.“</blockquote>
+      <p class="who">Jana Becker · Content Lead · <span class="mono">MMK '18</span></p>
+    </div>
+  </div></section>
+
+  <section class="join"><div class="wrap">
+    <h2>Trag dich in deinen Jahrgang ein.</h2>
+    <form onsubmit="return false" method="post" aria-label="Registrierung (Beispiel)">
+      <div class="field"><label for="c3">E-Mail <em>Pflicht</em></label><input id="c3" type="email" placeholder="z. B. lea.mueller@web.de"></div>
+      <div class="row"><button class="btn btn-primary" type="submit">Link zuschicken</button><span style="font-size:14px;color:var(--text-leise)">Kein Passwort nötig – du bekommst einen Link per Mail.</span></div>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Alumni-Netzwerk MMK · MPG, DHBW Mannheim</span>
+  <nav aria-label="Footer"><a href="#">FAQ</a><a href="#">Kontakt</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+</body>
+</html>

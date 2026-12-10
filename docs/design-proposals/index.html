@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate-Design-Vorschläge</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: #1C2226; font: 400 16px/1.6 "Inter", system-ui, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 56px 16px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .lead { color: #545F66; max-width: 60ch; margin: 16px 0 40px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  a.card { display: block; text-decoration: none; color: inherit; border: 1px solid #DCE0E2; border-radius: 12px; overflow: hidden; transition: box-shadow .15s, transform .15s; }
+  a.card:hover { box-shadow: 0 12px 30px rgba(0,0,0,.08); transform: translateY(-2px); }
+  a.card:focus-visible { outline: 2px solid #E2001A; outline-offset: 3px; }
+  .strip { display: flex; height: 110px; }
+  .strip i { flex: 1; }
+  .body { padding: 20px; }
+  .body h2 { font-size: 22px; letter-spacing: -.02em; }
+  .body p { color: #545F66; font-size: 15px; margin-top: 6px; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  .meta span { font-size: 12px; font-weight: 600; background: #EEF0F1; padding: 4px 8px; border-radius: 999px; }
+</style>
+</head>
+<body><div class="wrap">
+  <h1>Drei Richtungen für das Alumni-Netzwerk</h1>
+  <p class="lead">Alle drei nutzen Rot, Grau und Hellgrau aus dem DHBW-Logo auf weißem Grund, eine serifenlose Schrift und je eine eigene Akzentfarbe – kein Blau, kein Grün. Jeder Vorschlag enthält Farben, Schrift, Komponenten und eine Beispielseite.</p>
+  <div class="grid">
+    <a class="card" href="vorschlag-d-editorial.html" style="grid-column:1/-1;border-color:#E2001A">
+      <div class="strip"><i style="background:#fff;border-right:1px solid #eee"></i><i style="background:#E2001A"></i><i style="background:#141516"></i><i style="background:#EDEEEF"></i><i style="background:#6B757C"></i></div>
+      <div class="body"><h2>D · Editorial × Fokus <span style="font-size:12px;font-weight:600;color:#fff;background:#E2001A;padding:3px 8px;border-radius:999px;vertical-align:middle">Neu · Referenzen + B</span></h2><p>Riesige schmale Kleinbuchstaben-Headlines, S/W-Fotos und Kacheln in Hellgrau, DHBW-Rot und Schwarz aus euren Referenzen – kombiniert mit Schrift, weichen Karten, Chat-Blasen und Mitgliedersuche aus Vorschlag B. Ohne Violett: Rot ist die einzige Buntfarbe.</p><div class="meta"><span>Akzent Schwarz</span><span>Oswald + Plus Jakarta Sans</span><span>Radius 16 px</span></div></div>
+    </a>
+    <a class="card" href="vorschlag-a-signal.html">
+      <div class="strip"><i style="background:#fff;border-right:1px solid #eee"></i><i style="background:#E2001A"></i><i style="background:#5F6B73"></i><i style="background:#EEF0F1"></i><i style="background:#FFC629"></i></div>
+      <div class="body"><h2>A · Signal</h2><p>Klar und direkt. Große Grotesk-Headlines, harte Linien, gelber Textmarker als Akzent.</p><div class="meta"><span>Akzent Sonnengelb</span><span>Space Grotesk + Inter</span><span>Radius 6 px</span></div></div>
+    </a>
+    <a class="card" href="vorschlag-b-fokus.html">
+      <div class="strip"><i style="background:#fff;border-right:1px solid #eee"></i><i style="background:#E2001A"></i><i style="background:#66727A"></i><i style="background:#F2F3F4"></i><i style="background:#6A3BDB"></i></div>
+      <div class="body"><h2>B · Fokus</h2><p>Freundlich wie eine App. Weiche Radien, schwebende Karten, Violett für alles rund um Austausch.</p><div class="meta"><span>Akzent Violett</span><span>Plus Jakarta Sans</span><span>Radius 16 px</span></div></div>
+    </a>
+    <a class="card" href="vorschlag-c-jahrgang.html">
+      <div class="strip"><i style="background:#fff;border-right:1px solid #eee"></i><i style="background:#E2001A"></i><i style="background:#4F5A61"></i><i style="background:#E9EBEC"></i><i style="background:#FF8A1F"></i></div>
+      <div class="body"><h2>C · Jahrgang</h2><p>Editorial wie ein Magazin. Riesige Jahreszahlen, dicke Linien, kein Radius, Orange als Akzent.</p><div class="meta"><span>Akzent Orange</span><span>Manrope + JetBrains Mono</span><span>Radius 0</span></div></div>
+    </a>
+  </div>
+</div></body>
+</html>

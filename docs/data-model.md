@@ -1,38 +1,39 @@
-# Data Model
+# Datenmodell
 
-> The app-wide map of **what data this product stores and how it connects** — the shared blueprint every feature's tables conform to.
+> Die App-weite Karte davon, **welche Daten das Produkt speichert und wie sie zusammenhängen**. Spaltentypen, Indizes und Fremdschlüssel entscheidet jedes Feature in seiner `design.md`.
 >
-> - Created by `/init` (the first holistic pass: entities + relationships).
-> - Refined by `/architecture` as each feature is designed.
-> - **Altitude:** entities, relationships, and ownership live here (product-level, anyone can read them). Column types, indexes, and exact foreign keys are decided per feature in that feature's `design.md` — not here.
+> Erstellt von `/init`, verfeinert von `/architecture` pro Feature.
 
-## Entities
+## Entitäten
 
-_Each entity is a kind of thing the app stores (a real-world noun). List the ones you know so far with a one-line purpose and who owns or can see it. No column types — just the thing and what it's for._
+| Entität | Was sie darstellt | Gehört / sichtbar für |
+|---------|-------------------|-----------------------|
+| Konto | Anmeldedaten einer Person (E-Mail, Passwort nur als Hash, Bestätigungsstatus), verwaltet von der Anmeldung selbst, nicht von uns gespeichert | nur die Person selbst |
+| Profil | Das Profil einer Person: Zeitpunkt der Zustimmung zu den Nutzungsbedingungen, dazu Vorname, Nachname, Studiengang (MMK/MPG), Jahrgang (Jahr des Studienbeginns), Zeitpunkt der Bestätigung des Chat-Hinweises, Beruf/Firma, Kurzvorstellung, Interessen (freie Schlagworte), LinkedIn, optional Wohnort (nur die Stadt; bis 2026-12-07 „Stadt“ genannt), optional Profilfoto, und je Feld, ob Wohnort, Beruf/Firma und LinkedIn für Mitglieder sichtbar sind | Besitzer ändert; andere eingeloggte Mitglieder sehen nur freigegebene Felder (über eine eigene Sicht); Besucher sehen nichts, auch keine Fotos |
+| Chat | Eine Unterhaltung, einzeln oder als Gruppe; eine Gruppe hat Name, Beschreibung, Kategorie (Studium, Karriere, Regionen, Interessen), Sichtbarkeit (offen/privat) und optional ein Gruppenbild | Einzelchat: nur Teilnehmer. Gruppe: Name, Kategorie, Beschreibung, Gruppenbild und Mitgliederzahl sehen alle eingeloggten Mitglieder, Nachrichten und Teilnehmerliste nur Teilnehmer; Verwalter ändern und löschen sie |
+| Chat-Teilnahme | Wer in welchem Chat ist, mit Rolle (Verwalter oder Mitglied) und Status (dabei oder angefragt) | Teilnehmer des Chats; eine Anfrage sehen die anfragende Person und der Verwalter |
+| Nachricht | Eine Text-Nachricht in einem Chat | nur Teilnehmer des Chats |
+| Meldung | Hinweis eines Mitglieds auf belästigendes Verhalten: meldende und gemeldete Person, Chat, Grund, Zeitpunkt | niemand in der App; die Moderation bekommt sie per Mail (PROJ-7) |
+| Wissensbeitrag | Ein Beitrag im Bereich „Beiträge" (z. B. Alumni-Story, Tipp) | alle Mitglieder; ändern nur die Autoren |
+| Anmelde-Zähler | Technischer Zähler gegen Passwort-Raten: Hash von E-Mail oder IP, Anzahl, Ablaufzeit; verfällt nach 15 Min bzw. 1 Stunde | niemand außer dem Server (PROJ-2) |
 
-| Entity | What it represents | Owned by / who can see it |
-|--------|--------------------|---------------------------|
-| _profiles_ | _A user's account profile_ | _the user themselves_ |
-| _..._ | _..._ | _..._ |
+## Beziehungen
 
-## Relationships
+- Eine Person hat genau ein Konto und genau ein Profil; das Profil entsteht automatisch beim ersten Anlegen des Kontos und verschwindet mit dem Konto, samt Profilfoto.
+- Ein Profil nimmt an vielen Chats teil, und ein Chat hat viele Teilnehmer (über die Chat-Teilnahme).
+- Ein Chat hat viele Nachrichten; jede Nachricht gehört zu genau einem Chat und hat genau einen Absender (ein Profil, nach Kontolöschung „Ehemaliges Mitglied").
+- Zwei Mitglieder haben höchstens einen gemeinsamen Einzelchat. Eine Gruppe hat einen oder mehrere Verwalter; löscht ein Verwalter die Gruppe, verschwinden ihre Nachrichten, Teilnahmen und das Gruppenbild mit ihr.
+- Eine Meldung verweist auf die meldende und die gemeldete Person und den Chat.
+- Ein Profil schreibt viele Wissensbeiträge; jeder Beitrag gehört zu genau einem Profil und wird mit dem Konto gelöscht.
 
-_How the entities connect, in plain language. This is where coherence comes from — get the connections right once, up front._
-
-- _A profile has many ..._
-- _Each ... belongs to exactly one ..._
-- _A ... can have many ..._
-
-## Diagram (optional)
-
-_A simple text sketch of the model, filled in as it firms up._
+## Diagramm
 
 ```
-profiles
-  └─ owns many ...
-        └─ has many ...
+Profil
+  ├─ nimmt teil an ── Chat ── hat viele ── Nachricht (Absender: Profil)
+  └─ schreibt ─────── Wissensbeitrag
 ```
 
 ---
 
-_This is a living document. When `/architecture` designs a feature that introduces or changes an entity, it updates this map first, so later features build against an accurate picture. Run `/init` to create the first version from your feature map._
+_Lebendes Dokument. Neue oder geänderte Entitäten trägt `/architecture` zuerst hier ein._

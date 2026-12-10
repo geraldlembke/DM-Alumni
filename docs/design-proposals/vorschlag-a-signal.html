@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschlag A · Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rot: #E2001A;
+    --rot-dunkel: #A50013;
+    --grau: #5F6B73;
+    --hellgrau: #EEF0F1;
+    --linie: #DCE0E2;
+    --text: #1C2226;
+    --text-leise: #545F66;
+    --akzent: #FFC629;
+    --weiss: #FFFFFF;
+    --radius: 6px;
+    --font-head: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--weiss); color: var(--text); font: 400 16px/1.6 var(--font-body); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--rot); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, .head { font-family: var(--font-head); letter-spacing: -0.02em; line-height: 1.05; }
+
+  /* Proposal bar */
+  .pbar { border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .pbar .wrap { display: flex; gap: 20px; align-items: center; height: 44px; overflow-x: auto; white-space: nowrap; }
+  .pbar b { font-family: var(--font-head); }
+  .pbar a { color: var(--text-leise); text-decoration: none; }
+  .pbar a[aria-current] { color: var(--text); font-weight: 600; }
+
+  /* Styleguide */
+  .sg { padding: 64px 0 80px; }
+  .sg-label { font: 600 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--text-leise); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .sg-label::before { content: ""; width: 18px; height: 3px; background: var(--rot); }
+  .sg h1 { font-size: clamp(40px, 7vw, 76px); max-width: 14ch; margin-bottom: 18px; }
+  .sg .lead { max-width: 60ch; color: var(--text-leise); margin-bottom: 56px; }
+  .block { border-top: 1px solid var(--text); padding-top: 20px; margin-top: 56px; display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .block { grid-template-columns: 220px 1fr; } }
+  .block > h2 { font-size: 22px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; font-size: 13px; }
+  .sw i { display: block; height: 96px; }
+  .sw div { padding: 10px 12px; }
+  .sw strong { display: block; font-family: var(--font-head); font-size: 15px; }
+  .sw span { color: var(--text-leise); }
+  .ratio { display: flex; height: 20px; border-radius: var(--radius); overflow: hidden; margin-top: 16px; }
+  .ratio + p { font-size: 13px; color: var(--text-leise); margin-top: 8px; }
+
+  .type-row { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hellgrau); }
+  .type-row small { color: var(--text-leise); font-size: 12px; }
+
+  .comp-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .comp h3 { font: 600 13px/1 var(--font-body); color: var(--text-leise); margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .btn { font: 600 15px/1 var(--font-body); height: 44px; padding: 0 20px; border-radius: var(--radius); border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: transform .15s, background .15s; }
+  .btn-primary { background: var(--rot); color: #fff; }
+  .btn-primary:hover { background: var(--rot-dunkel); }
+  .btn-secondary { background: var(--text); color: #fff; }
+  .btn-outline { border-color: var(--text); color: var(--text); background: #fff; }
+  .btn-outline:hover { background: var(--hellgrau); }
+  .btn-ghost { color: var(--text); background: none; padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--akzent); }
+  .btn:active { transform: translateY(1px); }
+
+  .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .field label em { color: var(--rot); font-style: normal; }
+  .field input { width: 100%; height: 44px; border: 1.5px solid var(--linie); border-radius: var(--radius); padding: 0 12px; font: inherit; }
+  .field input:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px var(--akzent); }
+  .field.err input { border-color: var(--rot); }
+  .field .msg { font-size: 13px; color: var(--rot-dunkel); margin-top: 6px; }
+
+  .tag { font: 500 13px/1 var(--font-body); padding: 7px 10px; border-radius: 999px; background: var(--hellgrau); color: var(--text); }
+  .tag-mmk { background: var(--text); color: #fff; }
+  .tag-mpg { background: #fff; border: 1.5px solid var(--text); }
+  .tag-demo { background: var(--akzent); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+
+  .mark { background: linear-gradient(transparent 58%, var(--akzent) 58%, var(--akzent) 92%, transparent 92%); padding: 0 .08em; }
+
+  .person { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff; }
+  .ava { width: 52px; height: 52px; border-radius: var(--radius); display: grid; place-items: center; font: 700 18px var(--font-head); color: #fff; background: var(--grau); }
+  .person b { display: block; font-family: var(--font-head); }
+  .person small { color: var(--text-leise); }
+  @media (max-width: 480px) { .person > .btn { grid-column: 1 / -1; justify-content: center; } }
+
+  .toast { display: flex; gap: 12px; align-items: start; padding: 14px 16px; border-left: 4px solid var(--akzent); background: var(--text); color: #fff; border-radius: var(--radius); font-size: 14px; }
+
+  .navdemo { display: flex; gap: 22px; font-weight: 500; font-size: 15px; }
+  .navdemo a { text-decoration: none; padding: 6px 0; color: var(--text-leise); }
+  .navdemo a[aria-current] { color: var(--text); box-shadow: inset 0 -3px 0 var(--rot); }
+
+  /* ---------- Example page ---------- */
+  .divider { background: var(--text); color: #fff; padding: 18px 0; font: 600 13px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+  .site-head { border-bottom: 1px solid var(--linie); position: sticky; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); z-index: 5; }
+  .site-head .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 18px var(--font-head); letter-spacing: -0.02em; }
+  .logo svg { width: 34px; height: 34px; }
+  .logo span { color: var(--grau); font-weight: 500; white-space: nowrap; }
+  @media (max-width: 520px) { .logo span { display: none; } }
+  .site-head nav { display: none; gap: 24px; font-size: 15px; font-weight: 500; }
+  .site-head nav a { text-decoration: none; color: var(--text-leise); }
+  .site-head nav a:hover { color: var(--text); }
+  .site-head .actions { margin-left: auto; display: flex; gap: 10px; }
+  @media (min-width: 900px) { .site-head nav { display: flex; } }
+  @media (max-width: 520px) { .site-head .actions .btn-outline { display: none; } }
+
+  .hero { padding: 56px 0 0; overflow: hidden; }
+  .hero-grid { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 1fr; align-items: end; } }
+  .hero .kicker { font-weight: 600; font-size: 14px; color: var(--rot); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(44px, 8.4vw, 104px); letter-spacing: -0.045em; line-height: .95; }
+  .hero p.lead { margin: 28px 0 32px; font-size: 18px; color: var(--text-leise); max-width: 46ch; }
+  .planes { position: relative; height: 340px; }
+  .planes i { position: absolute; transform: skewY(-14deg); mix-blend-mode: multiply; border-radius: 2px; }
+  .planes .p1 { background: var(--rot); width: 38%; height: 70%; left: 8%; top: 22%; }
+  .planes .p2 { background: var(--grau); width: 46%; height: 62%; left: 32%; top: 8%; opacity: .92; }
+  .planes .p3 { background: var(--akzent); width: 22%; height: 30%; left: 70%; top: 60%; }
+  .planes .note { position: absolute; background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); padding: 12px 14px; font-size: 13px; box-shadow: 0 10px 30px rgba(28,34,38,.12); }
+  .planes .n1 { left: 0; bottom: 6%; }
+  .planes .n2 { right: 0; top: 0; }
+  .planes .note b { font-family: var(--font-head); display: block; font-size: 15px; }
+
+  .ticker { margin-top: 64px; border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); overflow: hidden; }
+  .ticker-track { display: flex; gap: 40px; padding: 16px 0; white-space: nowrap; animation: run 38s linear infinite; font: 500 18px var(--font-head); }
+  .ticker-track span::after { content: "✦"; color: var(--rot); margin-left: 40px; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+  .sec { padding: 88px 0; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(32px, 5vw, 56px); max-width: 16ch; }
+
+  .offer { list-style: none; padding: 0; border-top: 1px solid var(--text); }
+  .offer li a { display: grid; grid-template-columns: 48px 1fr 32px; gap: 16px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--linie); text-decoration: none; transition: padding .2s; }
+  @media (min-width: 760px) { .offer li a { grid-template-columns: 80px 1.1fr 1.4fr 32px; } }
+  .offer .num { font: 500 14px var(--font-head); color: var(--text-leise); }
+  .offer .t { font: 600 clamp(22px, 3vw, 32px)/1.1 var(--font-head); letter-spacing: -0.02em; }
+  .offer .d { display: none; color: var(--text-leise); }
+  @media (min-width: 760px) { .offer .d { display: block; } }
+  .offer .arr { font-size: 22px; transition: transform .2s; }
+  .offer li a:hover { padding-left: 12px; }
+  .offer li a:hover .arr { transform: translateX(4px); color: var(--rot); }
+
+  .split { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  .split b { overflow-wrap: anywhere; }
+  .panel { padding: 20px; }
+  @media (min-width: 600px) { .panel { padding: 28px; } }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  .panel { background: var(--hellgrau); border-radius: var(--radius); }
+  .panel h3 { font-size: 24px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .stack { display: grid; gap: 10px; }
+  .job { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; background: #fff; padding: 16px; border-radius: var(--radius); text-decoration: none; }
+  .job b { font-family: var(--font-head); font-size: 17px; }
+  .job small { color: var(--text-leise); grid-column: 1; }
+  .job .tag { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+
+  .story { display: grid; gap: 0; border-radius: var(--radius); overflow: hidden; background: var(--text); color: #fff; }
+  @media (min-width: 900px) { .story { grid-template-columns: 1fr 1.2fr; } }
+  .story .pic { min-height: 280px; background:
+      linear-gradient(160deg, transparent 55%, var(--akzent) 55%, var(--akzent) 70%, transparent 70%),
+      linear-gradient(200deg, var(--rot) 0 45%, var(--grau) 45%); }
+  .story .txt { padding: clamp(28px, 5vw, 56px); }
+  .story blockquote { font: 600 clamp(24px, 3.4vw, 38px)/1.15 var(--font-head); letter-spacing: -0.02em; margin: 16px 0 24px; }
+  .story .who { color: #C9D0D4; font-size: 15px; }
+
+  .cta { background: var(--rot); color: #fff; }
+  .cta .wrap { padding-top: 72px; padding-bottom: 72px; display: grid; gap: 24px; }
+  @media (min-width: 900px) { .cta .wrap { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .cta h2 { font-size: clamp(36px, 6vw, 72px); }
+  .cta .btn-light { background: #fff; color: var(--text); }
+  .cta .btn-line { border-color: #fff; color: #fff; }
+
+  footer { padding: 40px 0; font-size: 14px; color: var(--text-leise); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="pbar"><div class="wrap">
+  <b>Corporate-Design-Vorschläge</b>
+  <a href="index.html">Übersicht</a>
+  <a href="vorschlag-a-signal.html" aria-current="page">A · Signal</a>
+  <a href="vorschlag-b-fokus.html">B · Fokus</a>
+  <a href="vorschlag-c-jahrgang.html">C · Jahrgang</a>
+</div></div>
+
+<!-- ================= STYLEGUIDE ================= -->
+<section class="sg"><div class="wrap">
+  <p class="sg-label">Vorschlag A</p>
+  <h1>Signal. Klar, direkt, <span class="mark">laut wo nötig.</span></h1>
+  <p class="lead">Viel Weiß, harte Linien, große Grotesk-Headlines. Rot führt, Gelb markiert – wie ein Textmarker über den wichtigsten Worten. Das Formenvokabular kommt aus den schrägen, überlappenden Flächen des DHBW-Logos.</p>
+
+  <div class="block">
+    <h2>Farben</h2>
+    <div>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--rot)"></i><div><strong>Rot</strong><span>#E2001A · Hauptaktion, Marke</span></div></div>
+        <div class="sw"><i style="background:var(--grau)"></i><div><strong>Grau</strong><span>#5F6B73 · Logo-Grau, Flächen</span></div></div>
+        <div class="sw"><i style="background:var(--hellgrau)"></i><div><strong>Hellgrau</strong><span>#EEF0F1 · Panels, Tags</span></div></div>
+        <div class="sw"><i style="background:var(--akzent)"></i><div><strong>Akzent Sonnengelb</strong><span>#FFC629 · Marker, Fokus, Demo</span></div></div>
+        <div class="sw"><i style="background:var(--text)"></i><div><strong>Anthrazit</strong><span>#1C2226 · Text, dunkle Flächen</span></div></div>
+        <div class="sw"><i style="background:#fff"></i><div><strong>Weiß</strong><span>#FFFFFF · Hintergrund</span></div></div>
+      </div>
+      <div class="ratio" aria-hidden="true">
+        <i style="flex:62;background:#fff;border:1px solid var(--linie)"></i><i style="flex:14;background:var(--hellgrau)"></i><i style="flex:10;background:var(--text)"></i><i style="flex:6;background:var(--grau)"></i><i style="flex:6;background:var(--rot)"></i><i style="flex:2;background:var(--akzent)"></i>
+      </div>
+      <p>Mengenverhältnis: Weiß dominiert, Rot ≈ 6 %, Gelb ≈ 2 %. Gelb nie als Textfarbe auf Weiß (Kontrast), nur als Fläche hinter dunklem Text.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Schrift</h2>
+    <div>
+      <div class="type-row"><small>Display</small><span class="head" style="font-size:56px;font-weight:700;letter-spacing:-.045em">Space Grotesk 700</span></div>
+      <div class="type-row"><small>H2 · 40</small><span class="head" style="font-size:40px;font-weight:600">Jobs von Alumni für Studis</span></div>
+      <div class="type-row"><small>H3 · 22</small><span class="head" style="font-size:22px;font-weight:600">Wer arbeitet heute wo?</span></div>
+      <div class="type-row"><small>Text · 16</small><span>Inter 400 für Fließtext – ruhig und gut lesbar, auch klein auf dem Handy. Zeilenhöhe 1,6.</span></div>
+      <div class="type-row"><small>Klein · 13</small><span style="font-size:13px;color:var(--text-leise)">Inter 500 für Meta-Infos, Labels und Zeitstempel</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Komponenten</h2>
+    <div class="comp-grid">
+      <div class="comp"><h3>Buttons</h3><div class="row">
+        <a class="btn btn-primary" href="#">Profil anlegen</a>
+        <a class="btn btn-secondary" href="#">Jobs finden</a>
+        <a class="btn btn-outline" href="#">Abbrechen</a>
+        <a class="btn btn-ghost" href="#">Alle Stories →</a>
+      </div></div>
+      <div class="comp"><h3>Tags &amp; Badges</h3><div class="row">
+        <span class="tag tag-mmk">MMK</span><span class="tag tag-mpg">MPG</span><span class="tag">Jahrgang 2019</span><span class="tag">Praktikum</span><span class="tag tag-demo">Demo</span>
+      </div></div>
+      <div class="comp"><h3>Navigation</h3><nav class="navdemo" aria-label="Beispiel"><a href="#" aria-current="page">Dashboard</a><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a></nav></div>
+      <div class="comp"><h3>Formularfeld</h3>
+        <div class="field"><label for="a1">E-Mail <em>*</em></label><input id="a1" placeholder="z. B. lea.mueller@web.de"></div>
+      </div>
+      <div class="comp"><h3>Fehlerzustand</h3>
+        <div class="field err"><label for="a2">E-Mail <em>*</em></label><input id="a2" value="lea.mueller@" aria-invalid="true"><p class="msg">Bitte gib eine gültige E-Mail-Adresse ein.</p></div>
+      </div>
+      <div class="comp"><h3>Erfolgsmeldung</h3>
+        <div class="toast" role="status"><span aria-hidden="true">✓</span><span><b>Profil angelegt.</b> Andere Mitglieder können dich jetzt finden.</span></div>
+      </div>
+      <div class="comp" style="grid-column:1/-1"><h3>Personen-Karte</h3>
+        <div class="person" style="max-width:520px"><div class="ava" style="background:var(--rot)">LM</div><div><b>Lea Müller</b><small>UX Designerin · MMK 2019 · Mannheim</small></div><a class="btn btn-outline" href="#" style="height:38px">Nachricht</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"><div class="wrap">Beispielseite · Öffentliche Startseite</div></div>
+
+<!-- ================= EXAMPLE PAGE ================= -->
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14 L18 8 V32 L4 38Z" fill="#E2001A"/><path d="M14 10 L36 2 V26 L14 34Z" fill="#5F6B73" style="mix-blend-mode:multiply"/></svg>Alumni <span>MMK · MPG</span></a>
+  <nav aria-label="Hauptnavigation"><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Alumni-Stories</a><a href="#">FAQ</a></nav>
+  <div class="actions"><a class="btn btn-outline" href="#">Anmelden</a><a class="btn btn-primary" href="#">Mitmachen</a></div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">DHBW Mannheim · Medien &amp; Kommunikation</p>
+        <h1>Gemeinsam studiert. <span class="mark">Weiter</span> verbunden.</h1>
+        <p class="lead">Das Netzwerk für Studis und Alumni aus MMK und MPG. Finde Leute aus deinem Jahrgang, Jobs aus erster Hand und Erfahrungen, die dir keiner im Hörsaal erzählt.</p>
+        <div class="row"><a class="btn btn-primary" href="#">Profil anlegen</a><a class="btn btn-ghost" href="#">Erst mal umschauen →</a></div>
+      </div>
+      <div class="planes" aria-hidden="true">
+        <i class="p1"></i><i class="p2"></i><i class="p3"></i>
+        <div class="note n1"><b>Tom, MPG 2016</b>sucht eine Werkstudentin</div>
+        <div class="note n2"><b>12 neue Jobs</b>diese Woche</div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Wo unsere Alumni arbeiten (Demo)"><div class="ticker-track">
+    <span>Agentur Kreativkopf</span><span>SWR</span><span>Freelance Motion Design</span><span>Stadtwerke Mannheim</span><span>Startup Studio Rhein-Neckar</span><span>Verlagsgruppe</span>
+    <span>Agentur Kreativkopf</span><span>SWR</span><span>Freelance Motion Design</span><span>Stadtwerke Mannheim</span><span>Startup Studio Rhein-Neckar</span><span>Verlagsgruppe</span>
+  </div></div>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><h2>Was du hier findest</h2><span class="tag tag-demo">Demo</span></div>
+    <ul class="offer">
+      <li><a href="#"><span class="num">01</span><span class="t">Mitglieder &amp; Karte</span><span class="d">Wer aus deinem Studiengang arbeitet wo – mit grobem Standort, nur wenn freigegeben.</span><span class="arr">→</span></a></li>
+      <li><a href="#"><span class="num">02</span><span class="t">Chats &amp; Gruppen</span><span class="d">Direkt schreiben statt Kontaktanfrage. Einzeln oder in der Jahrgangsgruppe.</span><span class="arr">→</span></a></li>
+      <li><a href="#"><span class="num">03</span><span class="t">Jobbörse</span><span class="d">Jobs, Praktika und Projekte – eingestellt von Leuten, die selbst hier studiert haben.</span><span class="arr">→</span></a></li>
+      <li><a href="#"><span class="num">04</span><span class="t">Wissen &amp; Insights</span><span class="d">Alumni-Stories, Tipps zur Bewerbung und ehrliche Einblicke in den Berufsalltag.</span><span class="arr">→</span></a></li>
+    </ul>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap split">
+    <div class="panel">
+      <h3>Neu in der Jobbörse <span class="tag tag-demo">Demo</span></h3>
+      <div class="stack">
+        <a class="job" href="#"><b>Werkstudent*in Social Media</b><small>Agentur Kreativkopf · Mannheim</small><span class="tag">Teilzeit</span></a>
+        <a class="job" href="#"><b>Praktikum Unternehmenskommunikation</b><small>Stadtwerke · Heidelberg</small><span class="tag">Praktikum</span></a>
+        <a class="job" href="#"><b>Junior Content Producer</b><small>Verlagsgruppe · Remote</small><span class="tag">Vollzeit</span></a>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="#">Alle Jobs ansehen →</a></p>
+    </div>
+    <div class="panel" style="background:#fff;border:1px solid var(--linie)">
+      <h3>Neu im Netzwerk <span class="tag tag-demo">Demo</span></h3>
+      <div class="stack">
+        <div class="person"><div class="ava" style="background:var(--rot)">LM</div><div><b>Lea Müller</b><small>UX Designerin · MMK 2019</small></div><span class="tag tag-mmk">MMK</span></div>
+        <div class="person"><div class="ava">TK</div><div><b>Tom Krause</b><small>PR-Berater · MPG 2016</small></div><span class="tag tag-mpg">MPG</span></div>
+        <div class="person"><div class="ava" style="background:var(--text)">SA</div><div><b>Selin Arslan</b><small>Studentin · MMK 2027</small></div><span class="tag tag-mmk">MMK</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <article class="story">
+      <div class="pic" role="img" aria-label="Grafische Fläche im Stil des Logos"></div>
+      <div class="txt">
+        <span class="tag tag-demo">Alumni-Story · Demo</span>
+        <blockquote>„Mein erster Job kam über eine Nachricht von jemandem, der drei Jahrgänge über mir war.“</blockquote>
+        <p class="who">Jana Becker · Content Lead · MMK 2018</p>
+        <p style="margin-top:24px"><a class="btn btn-light" href="#" style="background:#fff;color:var(--text)">Story lesen</a></p>
+      </div>
+    </article>
+  </div></section>
+
+  <section class="cta"><div class="wrap">
+    <h2>Dein Jahrgang ist schon hier.</h2>
+    <div class="row"><a class="btn btn-light" href="#">Kostenlos mitmachen</a><a class="btn btn-outline btn-line" href="#" style="background:transparent">Anmelden</a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Alumni-Netzwerk MMK · MPG, DHBW Mannheim</span>
+  <nav aria-label="Footer"><a href="#">FAQ</a><a href="#">Kontakt</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+</body>
+</html>

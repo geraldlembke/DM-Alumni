@@ -83,12 +83,12 @@ docs/
 Gelten für jede Seite und jedes Feature mit Oberfläche — bei `/write-spec`, `/architecture`, `/build` und `/qa` mitdenken.
 
 1. **Sichtbarkeit des Systemstatus** — Wer im Portal unterwegs ist, weiß immer, wo er gerade ist: Die aktive Seite ist in der Navigation markiert, und nach dem Anlegen eines Profils gibt es eine Bestätigung.
-2. **Übereinstimmung zwischen System und realer Welt** — Lockere, aber respektvolle Sprache. Statt Fachbegriffen klare Bezeichnungen wie „Jobs“ oder „Alumni-Stories“.
+2. **Übereinstimmung zwischen System und realer Welt** — Lockere, aber respektvolle Sprache. Statt Fachbegriffen klare Bezeichnungen wie „Mitglieder“ oder „Alumni-Stories“.
 3. **Nutzerkontrolle und -freiheit** — Wer sich im Profil-Formular verklickt, kann abbrechen oder zurückgehen. Von jeder Seite kommt man mit einem Klick zurück zur Startseite.
 4. **Konsistenz und Standards** — Buttons, Farben und Navigation sehen auf allen Seiten gleich aus. Das Logo sitzt oben links und führt zur Startseite, wie man es von anderen Websites kennt.
 5. **Fehlervermeidung** — Das Profilformular hat nur wenige Felder, Pflichtfelder sind markiert, die E-Mail-Adresse wird direkt beim Tippen geprüft.
 6. **Erkennen statt Erinnern** — Icons haben immer eine Beschriftung, Formularfelder haben Beispieltexte.
-7. **Flexibilität und Effizienz** — Wichtige Aktionen wie „Profil anlegen“ oder „Jobs finden“ sind von der Startseite aus mit maximal 2 Klicks erreichbar. Filter und Suche helfen, schneller ans Ziel zu kommen.
+7. **Flexibilität und Effizienz** — Wichtige Aktionen wie „Profil anlegen“ oder „Leute finden“ sind von der Startseite aus mit maximal 2 Klicks erreichbar. Filter und Suche helfen, schneller ans Ziel zu kommen.
 8. **Ästhetik und Minimalismus** — Jede Seite hat ein klares Ziel, viel Weißraum und keine Textwände.
 9. **Fehlererkennung und -behebung** — Geht etwas schief, sagt die Meldung in einfachen Worten, was los ist und was man tun kann, z. B. „Bitte gib eine gültige E-Mail-Adresse ein“.
 10. **Hilfe und Dokumentation** — Ein kurzer FAQ-Bereich und ein Kontakt-Link im Footer helfen weiter, falls etwas unklar ist.

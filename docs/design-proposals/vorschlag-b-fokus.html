@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschlag B · Fokus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rot: #E2001A;
+    --rot-dunkel: #B80016;
+    --rot-zart: #FDECEE;
+    --grau: #66727A;
+    --hellgrau: #F2F3F4;
+    --linie: #E3E6E8;
+    --text: #20262B;
+    --text-leise: #5A656C;
+    --akzent: #6A3BDB;
+    --akzent-zart: #EFE9FD;
+    --radius: 16px;
+    --radius-s: 10px;
+    --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--text); font: 400 16px/1.6 var(--font); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.1; }
+
+  .pbar { border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .pbar .wrap { display: flex; gap: 20px; align-items: center; height: 44px; overflow-x: auto; white-space: nowrap; }
+  .pbar a { color: var(--text-leise); text-decoration: none; }
+  .pbar a[aria-current] { color: var(--text); font-weight: 700; }
+
+  /* Styleguide */
+  .sg { padding: 64px 0 80px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; color: var(--akzent); background: var(--akzent-zart); padding: 6px 12px; border-radius: 999px; }
+  .sg h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; margin: 20px 0 16px; max-width: 18ch; }
+  .sg .lead { max-width: 60ch; color: var(--text-leise); }
+  .card-sg { background: var(--hellgrau); border-radius: calc(var(--radius) + 8px); padding: clamp(20px, 4vw, 36px); margin-top: 28px; }
+  .card-sg > h2 { font-size: 22px; margin-bottom: 20px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .sw { background: #fff; border-radius: var(--radius); padding: 8px; font-size: 13px; }
+  .sw i { display: block; height: 88px; border-radius: var(--radius-s); }
+  .sw div { padding: 10px 6px 4px; }
+  .sw strong { display: block; font-size: 15px; }
+  .sw span { color: var(--text-leise); }
+  .note { font-size: 13px; color: var(--text-leise); margin-top: 14px; }
+
+  .type { display: grid; gap: 4px; background: #fff; border-radius: var(--radius); padding: 20px 24px; }
+  .type > div { display: flex; gap: 18px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--hellgrau); }
+  .type small { width: 80px; flex-shrink: 0; color: var(--text-leise); font-size: 12px; }
+
+  .comp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .comp { background: #fff; border-radius: var(--radius); padding: 20px; }
+  .comp h3 { font-size: 13px; font-weight: 600; color: var(--text-leise); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .btn { font: 600 15px/1 var(--font); height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: background .15s, box-shadow .15s; }
+  .btn-primary { background: var(--rot); color: #fff; }
+  .btn-primary:hover { background: var(--rot-dunkel); box-shadow: 0 6px 18px rgba(226,0,26,.25); }
+  .btn-accent { background: var(--akzent-zart); color: var(--akzent); }
+  .btn-accent:hover { background: #E3D9FB; }
+  .btn-outline { border-color: var(--linie); background: #fff; }
+  .btn-outline:hover { border-color: var(--text); }
+  .btn-ghost { color: var(--text-leise); background: none; }
+  .btn-ghost:hover { color: var(--text); background: var(--hellgrau); }
+  .btn-s { height: 36px; padding: 0 14px; font-size: 14px; }
+
+  .chip { font: 600 13px/1 var(--font); padding: 9px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--linie); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .badge { font: 700 11px/1 var(--font); padding: 5px 8px; border-radius: 6px; letter-spacing: .04em; }
+  .b-mmk { background: var(--rot-zart); color: var(--rot-dunkel); }
+  .b-mpg { background: var(--hellgrau); color: var(--text); }
+  .b-demo { background: var(--akzent-zart); color: var(--akzent); text-transform: uppercase; }
+  .b-new { background: var(--akzent); color: #fff; }
+
+  .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .field label em { color: var(--rot); font-style: normal; }
+  .field input { width: 100%; height: 46px; border: 1.5px solid var(--linie); border-radius: var(--radius-s); padding: 0 14px; font: inherit; background: #fff; }
+  .field input:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 4px var(--akzent-zart); }
+  .field.err input { border-color: var(--rot); }
+  .field .msg { font-size: 13px; color: var(--rot-dunkel); margin-top: 6px; }
+
+  .toast { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); box-shadow: 0 12px 30px rgba(32,38,43,.1); font-size: 14px; }
+  .toast .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--akzent); color: #fff; flex-shrink: 0; }
+
+  .tabbar { display: inline-flex; gap: 4px; padding: 4px; background: var(--hellgrau); border-radius: 999px; max-width: 100%; overflow-x: auto; }
+  .tabbar a { white-space: nowrap; }
+  .tabbar a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; color: var(--text-leise); }
+  .tabbar a[aria-current] { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  .profile { display: flex; gap: 12px; align-items: center; }
+  .ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; flex-shrink: 0; }
+  .profile b { display: block; font-size: 15px; }
+  .profile small { color: var(--text-leise); font-size: 13px; }
+
+  /* ---------- Example page ---------- */
+  .divider { margin: 0 auto; max-width: 1160px; padding: 0 16px; }
+  .divider div { border-top: 2px dashed var(--linie); padding: 18px 0; color: var(--text-leise); font-weight: 600; font-size: 13px; }
+
+  .site-head .wrap { display: flex; align-items: center; gap: 16px; height: 76px; }
+  .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; text-decoration: none; font-size: 17px; }
+  .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--rot); position: relative; overflow: hidden; }
+  .logo-mark::after { content: ""; position: absolute; inset: 0; background: var(--grau); clip-path: polygon(45% 30%, 100% 10%, 100% 100%, 45% 100%); mix-blend-mode: multiply; }
+  .site-head .tabbar { display: none; margin: 0 auto; }
+  @media (min-width: 880px) { .site-head .tabbar { display: inline-flex; } }
+  .site-head .actions { margin-left: auto; display: flex; gap: 8px; }
+  @media (min-width: 880px) { .site-head .actions { margin-left: 0; } }
+  @media (max-width: 480px) { .site-head .actions .btn-ghost { display: none; } }
+
+  .hero { background: var(--hellgrau); border-radius: 32px; padding: clamp(28px, 6vw, 64px); display: grid; gap: 40px; position: relative; overflow: hidden; }
+  @media (min-width: 920px) { .hero { grid-template-columns: 1.1fr 1fr; align-items: center; } }
+  .hero h1 { font-size: clamp(40px, 6.6vw, 76px); font-weight: 800; letter-spacing: -0.04em; margin: 18px 0 20px; }
+  .hero h1 em { font-style: normal; color: var(--akzent); }
+  .hero .lead { font-size: 18px; color: var(--text-leise); max-width: 42ch; margin-bottom: 28px; }
+  .proof { display: flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 14px; color: var(--text-leise); }
+  .faces { display: flex; }
+  .faces span { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--hellgrau); margin-left: -8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+  .faces span:first-child { margin-left: 0; }
+
+  .collage { position: relative; min-height: 380px; }
+  .float { position: absolute; background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: 0 18px 40px rgba(32,38,43,.10); }
+  .f1 { left: 0; top: 0; width: min(300px, 82%); transform: rotate(-2deg); }
+  .f2 { right: 0; top: 130px; width: min(280px, 78%); transform: rotate(2.5deg); }
+  .f3 { left: 8%; bottom: 0; width: min(310px, 84%); }
+  .bubble { background: var(--hellgrau); padding: 10px 14px; border-radius: 14px 14px 14px 4px; font-size: 14px; margin-top: 10px; }
+  .bubble.me { background: var(--akzent); color: #fff; border-radius: 14px 14px 4px 14px; margin-left: 30px; }
+  .f2 h4 { font-size: 16px; margin: 8px 0 4px; }
+  .f2 p { font-size: 13px; color: var(--text-leise); }
+  .shape { position: absolute; right: -60px; bottom: -80px; width: 260px; height: 260px; background: var(--rot); opacity: .08; transform: skewY(-18deg); border-radius: 24px; pointer-events: none; }
+
+  .sec { padding: 80px 0; }
+  .sec h2 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; }
+  .sec .sub { color: var(--text-leise); margin-top: 10px; max-width: 52ch; }
+
+  .finder { margin-top: 32px; display: grid; gap: 16px; }
+  @media (min-width: 920px) { .finder { grid-template-columns: 1.3fr 1fr; } }
+  .search { display: flex; gap: 8px; align-items: center; background: #fff; border: 1.5px solid var(--linie); border-radius: 999px; padding: 6px 6px 6px 20px; }
+  .search input { flex: 1; border: 0; font: inherit; min-width: 0; height: 40px; }
+  .search input:focus { outline: none; }
+  .search:focus-within { border-color: var(--akzent); box-shadow: 0 0 0 4px var(--akzent-zart); }
+  .map { position: relative; background: var(--hellgrau); border-radius: var(--radius); min-height: 340px; overflow: hidden;
+    background-image: radial-gradient(circle at 1px 1px, #D3D8DB 1.2px, transparent 0); background-size: 18px 18px; }
+  .pin { position: absolute; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .pin i { width: 22px; height: 22px; border-radius: 50%; background: var(--rot); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 11px; }
+  .pin.v i { background: var(--akzent); }
+  .map .legend { position: absolute; left: 14px; bottom: 14px; font-size: 12px; color: var(--text-leise); background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 8px; }
+  .list { display: grid; gap: 8px; }
+  .li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--linie); }
+  .li .profile { flex: 1; min-width: 0; }
+
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 16px; overflow-x: auto; padding-bottom: 8px; margin-top: 32px; scroll-snap-type: x mandatory; }
+  .post { scroll-snap-align: start; border-radius: var(--radius); background: #fff; border: 1px solid var(--linie); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; }
+  .post .img { height: 150px; }
+  .post .body { padding: 18px; display: grid; gap: 8px; }
+  .post h3 { font-size: 18px; }
+  .post small { color: var(--text-leise); }
+
+  .cta { background: var(--text); color: #fff; border-radius: 32px; padding: clamp(32px, 6vw, 64px); display: grid; gap: 24px; }
+  @media (min-width: 900px) { .cta { grid-template-columns: 1.4fr auto; align-items: center; } }
+  .cta h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; }
+  .cta h2 em { font-style: normal; color: #B9A2F2; }
+
+  footer { padding: 40px 0 56px; font-size: 14px; color: var(--text-leise); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="pbar"><div class="wrap">
+  <b>Corporate-Design-Vorschläge</b>
+  <a href="index.html">Übersicht</a>
+  <a href="vorschlag-a-signal.html">A · Signal</a>
+  <a href="vorschlag-b-fokus.html" aria-current="page">B · Fokus</a>
+  <a href="vorschlag-c-jahrgang.html">C · Jahrgang</a>
+</div></div>
+
+<!-- ================= STYLEGUIDE ================= -->
+<section class="sg"><div class="wrap">
+  <span class="eyebrow">Vorschlag B</span>
+  <h1>Fokus. Freundlich wie eine App, die man gern öffnet.</h1>
+  <p class="lead">Weiche Radien, Pillen-Buttons, schwebende Karten. Rot bleibt die Marke und die Hauptaktion, Violett ist der Akzent für alles, was mit Menschen und Austausch zu tun hat: Chats, neue Kontakte, Hervorhebungen.</p>
+
+  <div class="card-sg">
+    <h2>Farben</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--rot)"></i><div><strong>Rot</strong><span>#E2001A · Hauptaktion</span></div></div>
+      <div class="sw"><i style="background:var(--rot-zart)"></i><div><strong>Rot zart</strong><span>#FDECEE · MMK-Badge</span></div></div>
+      <div class="sw"><i style="background:var(--grau)"></i><div><strong>Grau</strong><span>#66727A · Logo, Icons</span></div></div>
+      <div class="sw"><i style="background:var(--hellgrau);border:1px solid var(--linie)"></i><div><strong>Hellgrau</strong><span>#F2F3F4 · Flächen</span></div></div>
+      <div class="sw"><i style="background:var(--akzent)"></i><div><strong>Akzent Violett</strong><span>#6A3BDB · Chat, Neu, Fokus</span></div></div>
+      <div class="sw"><i style="background:var(--akzent-zart)"></i><div><strong>Violett zart</strong><span>#EFE9FD · Badges</span></div></div>
+      <div class="sw"><i style="background:var(--text)"></i><div><strong>Graphit</strong><span>#20262B · Text</span></div></div>
+    </div>
+    <p class="note">Violett ist kontrastsicher als Textfarbe auf Weiß (≈ 6,6 : 1). Rot und Violett erscheinen nie direkt nebeneinander als große Flächen.</p>
+  </div>
+
+  <div class="card-sg">
+    <h2>Schrift</h2>
+    <div class="type">
+      <div><small>Display</small><span style="font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1">Plus Jakarta Sans</span></div>
+      <div><small>H2 · 36</small><span style="font-size:36px;font-weight:800;letter-spacing:-.025em">Finde deine Leute</span></div>
+      <div><small>H3 · 20</small><span style="font-size:20px;font-weight:700">Neue Nachricht von Tom</span></div>
+      <div><small>Text · 16</small><span>Eine Schriftfamilie für alles – rund, offen und modern. Weniger Kanten, mehr Nahbarkeit.</span></div>
+      <div><small>Klein · 13</small><span style="font-size:13px;color:var(--text-leise)">vor 5 Minuten · MMK 2019</span></div>
+    </div>
+  </div>
+
+  <div class="card-sg">
+    <h2>Komponenten</h2>
+    <div class="comp-grid">
+      <div class="comp"><h3>Buttons</h3><div class="row">
+        <a class="btn btn-primary" href="#">Profil anlegen</a><a class="btn btn-accent" href="#">Nachricht</a><a class="btn btn-outline" href="#">Abbrechen</a><a class="btn btn-ghost" href="#">Später</a>
+      </div></div>
+      <div class="comp"><h3>Filter-Chips</h3><div class="row">
+        <button class="chip" aria-pressed="true">Alle</button><button class="chip" aria-pressed="false">MMK</button><button class="chip" aria-pressed="false">MPG</button><button class="chip" aria-pressed="false">2015–2020</button>
+      </div></div>
+      <div class="comp"><h3>Badges</h3><div class="row">
+        <span class="badge b-mmk">MMK</span><span class="badge b-mpg">MPG</span><span class="badge b-new">NEU</span><span class="badge b-demo">Demo</span>
+      </div></div>
+      <div class="comp"><h3>Navigation</h3><nav class="tabbar" aria-label="Beispiel"><a href="#" aria-current="page">Dashboard</a><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a></nav></div>
+      <div class="comp"><h3>Formularfeld</h3><div class="field"><label for="b1">Vorname <em>*</em></label><input id="b1" placeholder="z. B. Lea"></div></div>
+      <div class="comp"><h3>Fehlerzustand</h3><div class="field err"><label for="b2">E-Mail <em>*</em></label><input id="b2" value="lea@" aria-invalid="true"><p class="msg">Bitte gib eine gültige E-Mail-Adresse ein.</p></div></div>
+      <div class="comp"><h3>Erfolgsmeldung</h3><div class="toast" role="status"><span class="ic" aria-hidden="true">✓</span><span><b>Geschafft!</b> Dein Profil ist angelegt.</span></div></div>
+      <div class="comp"><h3>Profil-Zeile</h3><div class="profile"><span class="ava" style="background:var(--akzent)">LM</span><div><b>Lea Müller</b><small>UX Designerin · MMK 2019</small></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"><div>Beispielseite · Öffentliche Startseite</div></div>
+
+<!-- ================= EXAMPLE PAGE ================= -->
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>Alumni MA</a>
+  <nav class="tabbar" aria-label="Hauptnavigation"><a href="#" aria-current="page">Start</a><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a></nav>
+  <div class="actions"><a class="btn btn-ghost" href="#">Anmelden</a><a class="btn btn-primary" href="#">Mitmachen</a></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow" style="background:#fff">MMK &amp; MPG · DHBW Mannheim</span>
+      <h1>Aus dem Hörsaal ins <em>Netzwerk.</em></h1>
+      <p class="lead">Studis und Alumni, die sich wirklich kennen – oder kennenlernen wollen. Schreib direkt, finde Jobs und hol dir Tipps von Leuten, die genau deinen Weg schon gegangen sind.</p>
+      <div class="row"><a class="btn btn-primary" href="#">Profil anlegen</a><a class="btn btn-outline" href="#">So funktioniert's</a></div>
+      <div class="proof"><div class="faces" aria-hidden="true"><span style="background:var(--rot)">LM</span><span style="background:var(--akzent)">TK</span><span style="background:var(--grau)">SA</span><span style="background:var(--text)">JB</span></div><span>Lea, Tom und andere sind schon dabei <span class="badge b-demo">Demo</span></span></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="float f1">
+        <div class="profile"><span class="ava" style="background:var(--grau)">TK</span><div><b>Tom Krause</b><small>MPG 2016 · PR-Berater</small></div></div>
+        <div class="bubble">Hey! Wir suchen noch eine Werkstudentin – hättest du Lust?</div>
+        <div class="bubble me">Ja, total! Kann ich dir mein Portfolio schicken?</div>
+      </div>
+      <div class="float f2"><span class="badge b-new">NEU</span><h4>Praktikum Kommunikation</h4><p>Stadtwerke · Heidelberg · ab März</p></div>
+      <div class="float f3"><div class="profile"><span class="ava" style="background:var(--rot)">JB</span><div><b>Jana Becker</b><small>„Bewerbung bei Agenturen: 5 Tipps“</small></div></div></div>
+    </div>
+    <div class="shape"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Finde deine Leute</h2>
+    <p class="sub">Nach Studiengang, Jahrgang oder Region filtern – und direkt eine Nachricht schreiben.</p>
+    <div class="finder">
+      <div>
+        <label class="search"><span aria-hidden="true">⌕</span><span class="sr" style="position:absolute;left:-9999px">Mitglieder suchen</span><input placeholder="Name, Beruf oder Firma – z. B. „Motion Design“"><a class="btn btn-primary btn-s" href="#">Suchen</a></label>
+        <div class="row" style="margin:14px 0 18px"><button class="chip" aria-pressed="true">Alle</button><button class="chip" aria-pressed="false">MMK</button><button class="chip" aria-pressed="false">MPG</button><button class="chip" aria-pressed="false">Studis</button><button class="chip" aria-pressed="false">Alumni</button></div>
+        <div class="list">
+          <div class="li"><div class="profile"><span class="ava" style="background:var(--rot)">LM</span><div><b>Lea Müller</b><small>UX Designerin · Mannheim</small></div></div><span class="badge b-mmk">MMK 19</span><a class="btn btn-accent btn-s" href="#">Schreiben</a></div>
+          <div class="li"><div class="profile"><span class="ava" style="background:var(--grau)">TK</span><div><b>Tom Krause</b><small>PR-Berater · Heidelberg</small></div></div><span class="badge b-mpg">MPG 16</span><a class="btn btn-accent btn-s" href="#">Schreiben</a></div>
+          <div class="li"><div class="profile"><span class="ava" style="background:var(--text)">SA</span><div><b>Selin Arslan</b><small>Studentin · 3. Semester</small></div></div><span class="badge b-mmk">MMK 27</span><a class="btn btn-accent btn-s" href="#">Schreiben</a></div>
+        </div>
+      </div>
+      <div class="map" role="img" aria-label="Karte mit grober Verteilung der Mitglieder (Demo)">
+        <span class="pin" style="left:44%;top:46%"><i>38</i>Mannheim</span>
+        <span class="pin" style="left:58%;top:58%"><i>21</i>Heidelberg</span>
+        <span class="pin v" style="left:22%;top:20%"><i>9</i>Frankfurt</span>
+        <span class="pin" style="left:62%;top:22%"><i>6</i>Würzburg</span>
+        <span class="pin v" style="left:30%;top:76%"><i>14</i>Karlsruhe</span>
+        <span class="legend">Nur grobe Standorte, freiwillig · Demo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><h2>Wissen &amp; Insights</h2><p class="sub">Ehrliche Einblicke statt Hochglanz.</p></div><a class="btn btn-outline" href="#">Alle Beiträge</a></div>
+    <div class="rail">
+      <a class="post" href="#"><div class="img" style="background:linear-gradient(135deg,var(--rot) 0 50%,var(--grau) 50%)"></div><div class="body"><span class="badge b-demo" style="justify-self:start">Alumni-Story</span><h3>Vom Praxissemester zur Teamleitung</h3><small>Jana Becker · 6 Min.</small></div></a>
+      <a class="post" href="#"><div class="img" style="background:var(--akzent-zart);background-image:radial-gradient(circle at 70% 40%,var(--akzent) 0 28%,transparent 29%)"></div><div class="body"><span class="badge b-demo" style="justify-self:start">Tipp</span><h3>Portfolio für Agenturen: Was wirklich zählt</h3><small>Lea Müller · 4 Min.</small></div></a>
+      <a class="post" href="#"><div class="img" style="background:var(--hellgrau);background-image:linear-gradient(160deg,transparent 40%,var(--rot) 40% 60%,transparent 60%)"></div><div class="body"><span class="badge b-demo" style="justify-self:start">Einblick</span><h3>Ein Tag in der Pressestelle</h3><small>Tom Krause · 5 Min.</small></div></a>
+      <a class="post" href="#"><div class="img" style="background:var(--text)"></div><div class="body"><span class="badge b-demo" style="justify-self:start">Tipp</span><h3>Gehalt verhandeln beim ersten Job</h3><small>Selin Arslan · 3 Min.</small></div></a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Dein nächster Kontakt sitzt vielleicht <em>zwei Jahrgänge</em> über dir.</h2>
+    <a class="btn btn-primary" href="#">Jetzt mitmachen</a>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Alumni-Netzwerk MMK · MPG, DHBW Mannheim</span>
+  <nav aria-label="Footer"><a href="#">FAQ</a><a href="#">Kontakt</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+</body>
+</html>
