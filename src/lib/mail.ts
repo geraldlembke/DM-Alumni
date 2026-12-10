@@ -29,3 +29,36 @@ export async function mailSenden(mail: Mail): Promise<Versand> {
   if (!antwort.ok) throw new Error(`Brevo lehnt ab: ${antwort.status}`)
   return 'gesendet'
 }
+
+export type Meldung = { gemeldet: string; gemeldetVon: string; chat: string; zeitpunkt: string; grund: string }
+
+/** PROJ-7 AC-23: the branded Brevo template (not inline text), to every address in MODERATION_EMAIL. */
+export async function meldungMailSenden(meldung: Meldung): Promise<Versand> {
+  const schluessel = process.env.BREVO_API_KEY
+  const absender = process.env.MAIL_ABSENDER
+  const empfaenger = process.env.MODERATION_EMAIL
+  const templateId = process.env.BREVO_MELDUNG_TEMPLATE_ID
+  if (!schluessel || !absender || !empfaenger || !templateId || schluessel.startsWith('your_')) {
+    console.warn(`[mail] Kein Mail-Dienst eingerichtet – Meldung nicht gesendet (Chat ${meldung.chat})`)
+    return 'nur_protokolliert'
+  }
+  const antwort = await fetch(BREVO_ADRESSE, {
+    method: 'POST',
+    headers: { 'api-key': schluessel, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { email: absender, name: 'digital.connect' },
+      to: empfaenger.split(',').map((adresse) => ({ email: adresse.trim() })),
+      templateId: Number(templateId),
+      params: {
+        GEMELDET: meldung.gemeldet,
+        GEMELDET_VON: meldung.gemeldetVon,
+        CHAT: meldung.chat,
+        ZEITPUNKT: meldung.zeitpunkt,
+        GRUND: meldung.grund,
+        SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? '',
+      },
+    }),
+  })
+  if (!antwort.ok) throw new Error(`Brevo lehnt ab: ${antwort.status}`)
+  return 'gesendet'
+}

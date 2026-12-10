@@ -35,7 +35,7 @@ vi.mock("next/navigation", () => ({
   },
 }))
 vi.mock("@/lib/supabase/nutzer", () => ({ angemeldeterNutzer: m.nutzer }))
-vi.mock("@/lib/mail", () => ({ mailSenden: m.mail }))
+vi.mock("@/lib/mail", () => ({ meldungMailSenden: m.mail }))
 vi.mock("@/lib/bild", () => ({ KeinBild, gruppenbildAufbereiten: m.aufbereiten }))
 vi.mock("@/lib/supabase/profilfoto", () => ({ GRUPPENBILD_BUCKET: "gruppenbilder" }))
 vi.mock("@/lib/supabase/server", () => ({
@@ -247,18 +247,15 @@ describe("Einzelchat und Gruppen", () => {
 
 describe("personMelden", () => {
   it("speichert die Meldung und mailt sie an die Moderation (AC-23)", async () => {
-    vi.stubEnv("MODERATION_EMAIL", "mod@example.org")
     m.rpc.mockResolvedValue({ data: "m-1", error: null })
     m.profile.mockResolvedValue({ data: [{ id: LISA, vorname: "Lisa", nachname: "Müller" }, { id: "u-1", vorname: "Lea", nachname: "Weber" }] })
     const z = await personMelden(leer, formular({ chatId: CHAT, gemeldetId: LISA, grund: "Schickt mir dauernd Werbung." }))
     expect(z).toEqual({ status: "erfolg", meldung: "Danke, wir schauen uns das an." })
     expect(m.rpc).toHaveBeenCalledWith("person_melden", { p_chat: CHAT, p_gemeldet: LISA, p_grund: "Schickt mir dauernd Werbung." })
-    const mail = m.mail.mock.calls[0]![0]
-    expect(mail.an).toBe("mod@example.org")
-    expect(mail.betreff).not.toMatch(/Lea|Lisa/)
-    expect(mail.text).toContain("Gemeldet: Lisa Müller")
-    expect(mail.text).toContain("Schickt mir dauernd Werbung.")
-    vi.unstubAllEnvs()
+    const meldung = m.mail.mock.calls.at(-1)![0]
+    expect(meldung.gemeldet).toContain("Lisa Müller")
+    expect(meldung.chat).toBe(CHAT)
+    expect(meldung.grund).toBe("Schickt mir dauernd Werbung.")
   })
 
   it("bestätigt auch, wenn die Mail scheitert – die Meldung ist gespeichert", async () => {

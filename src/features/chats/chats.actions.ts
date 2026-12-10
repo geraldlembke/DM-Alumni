@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { gruppenbildAufbereiten, KeinBild } from '@/lib/bild'
-import { mailSenden } from '@/lib/mail'
+import { meldungMailSenden } from '@/lib/mail'
 import { angemeldeterNutzer } from '@/lib/supabase/nutzer'
 import { GRUPPENBILD_BUCKET } from '@/lib/supabase/profilfoto'
 import { createClient } from '@/lib/supabase/server'
@@ -347,20 +347,12 @@ export async function personMelden(_vorher: ChatZustand, formData: FormData): Pr
       const p = (data ?? []).find((z) => z.id === id)
       return `${anzeigeName(p ? `${p.vorname ?? ''} ${p.nachname ?? ''}` : null)} (${id})`
     }
-    await mailSenden({
-      an: process.env.MODERATION_EMAIL ?? '',
-      betreff: 'Neue Meldung im Alumni-Netzwerk',
-      text: [
-        'Ein Mitglied hat eine Person gemeldet.',
-        '',
-        `Gemeldet: ${name(eingabe.data.gemeldetId)}`,
-        `Gemeldet von: ${name(nutzer.id)}`,
-        `Chat: ${eingabe.data.chatId}`,
-        `Zeitpunkt: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}`,
-        '',
-        'Grund:',
-        eingabe.data.grund,
-      ].join('\n'),
+    await meldungMailSenden({
+      gemeldet: name(eingabe.data.gemeldetId),
+      gemeldetVon: name(nutzer.id),
+      chat: eingabe.data.chatId,
+      zeitpunkt: new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' }),
+      grund: eingabe.data.grund,
     })
   } catch (ursache) {
     // The report is stored either way; a failed mail must not make the member report twice.
