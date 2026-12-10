@@ -1,72 +1,74 @@
-# Privacy Record — what this product does with personal data
+# Datenschutz-Übersicht – was digital.connect mit personenbezogenen Daten macht
 
-> The honest overview of which personal data this product processes, why, and for how long.
+> Die ehrliche Übersicht, welche personenbezogenen Daten das Produkt verarbeitet, warum und wie lange.
 >
-> - Created and kept current by `/dsgvo`, one entry per processing purpose.
-> - Grows with the product: when a feature changes what is stored, its entry changes too.
-> - **Altitude:** purposes, legal bases, retention, and who else sees the data. Field-level detail lives in `docs/data-model.md` and the feature designs.
+> - Angelegt und aktuell gehalten von `/dsgvo`, ein Eintrag pro Zweck.
+> - Wächst mit dem Produkt: Ändert ein Feature, was gespeichert wird, ändert sich auch sein Eintrag.
+> - Flughöhe: Zwecke, Rechtsgrundlagen, Fristen, wer sonst die Daten sieht. Feld-Details stehen in `docs/data-model.md` und den Feature-Designs.
 >
-> This maps closely onto the record of processing activities (*Verarbeitungsverzeichnis*, Art. 30 GDPR; Art. 12 Swiss DSG) — but it is an engineering document, not a legal filing. A lawyer or your data protection officer / advisor has the final word on whether it is complete for your situation.
+> Entspricht in etwa dem Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO), ist aber ein technisches Arbeitsdokument, keine rechtliche Erklärung. Das letzte Wort haben eine Anwältin bzw. ein Anwalt oder der Datenschutzbeauftragte.
 
-**Applicable law:** _GDPR (EU/DE) · DSG (CH) · both — from `.ai-eng-kit` → `law`; the rules are in `docs/law/`_
-**Data protection stance:** _lean | standard | strict — set in `docs/PRD.md` → Constraints_
-**Controller (Verantwortlicher):** _your company / your name and address — the legal entity behind the product_
-**Last reviewed:** _YYYY-MM-DD_
+**Anwendbares Recht:** DSGVO (EU/DE) – `.ai-eng-kit` → `law: ["gdpr"]`
+**Datenschutz-Haltung:** standard (`docs/PRD.md` → Rahmenbedingungen)
+**Verantwortlicher:** der Studiengangsleiter Digitale Medien (MMK/MPG) als Privatperson, nicht die DHBW Mannheim (vom Team bestätigt 2026-11-16); Name und Anschrift für Impressum und Datenschutzerklärung noch einzutragen
+**Zuletzt geprüft:** 2026-11-16 (`/dsgvo PROJ-4`)
 
 ---
 
-## Processing activities
+## Verarbeitungstätigkeiten
 
-_One row per purpose, not per table. "Run user accounts" is a purpose; "the profiles table" is not._
+| Zweck | Daten | Wessen | Rechtsgrundlage | Aufbewahrung | Beteiligte Dienste |
+|-------|-------|--------|-----------------|--------------|--------------------|
+| Benutzerkonten betreiben (PROJ-2) | E-Mail, Passwort-Hash, Bestätigungs- und Anmeldezeitpunkte, Zeitpunkt der Zustimmung zu den Nutzungsbedingungen | registrierte Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft) | bis zur Kontolöschung | Supabase (EU) |
+| Schutz vor Passwort-Raten und Bots (PROJ-2) | Hash von E-Mail bzw. IP, Zähler, Ablaufzeit; beim Bot-Schutz IP und Browser-Merkmale | alle, die sich anmelden oder registrieren | Art. 6 Abs. 1 lit. f DSGVO (Schutz der Konten) | Zähler 15 Min. bzw. 1 Stunde | Supabase (EU), Cloudflare Turnstile |
+| Chats und Gruppenchats (PROJ-7) | Nachrichten (Text), Teilnahmen, Rollen, Beitrittsanfragen, Lesestand, Löschzeitpunkt je Teilnahme, Zeitpunkt der Bestätigung des Chat-Hinweises | Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Austausch ist Zweck der Mitgliedschaft) | solange der Chat besteht; bei Kontolöschung werden Nachrichten anonymisiert („Ehemaliges Mitglied"), Einzelchats ohne verbleibende Konten gelöscht | Supabase (EU) |
+| Gruppenbilder (PROJ-7) | Bild der Gruppe (verkleinert, ohne Metadaten), wer es hochgeladen hat | Verwalter der Gruppe; auf Bildern evtl. weitere Personen | Art. 6 Abs. 1 lit. b DSGVO (Austausch ist Zweck der Mitgliedschaft); abgebildete Dritte: Einverständnis holt der Verwalter ein (Hinweis beim Hochladen) | bis ein Verwalter das Bild ersetzt, entfernt oder die Gruppe löscht | Supabase (EU): Storage |
+| Meldungen gegen Belästigung (PROJ-7) | meldende und gemeldete Person, Chat, Grund, Zeitpunkt | Mitglieder | Art. 6 Abs. 1 lit. f DSGVO (Schutz der Community) | Vorschlag: 6 Monate nach Bearbeitung löschen – offen | Supabase (EU), Brevo (Mail an die Moderation) |
+| Wissensbeiträge mit Bildern (PROJ-9) | Titel, Text, Thema, Bilder (verkleinert, ohne Metadaten), Autor:in, Zeitpunkte | Mitglieder; auf Bildern evtl. weitere Personen | Art. 6 Abs. 1 lit. b DSGVO (Austausch ist Zweck der Mitgliedschaft); abgebildete Dritte: Einverständnis holt die Autorin / der Autor ein (Hinweis beim Hochladen) | bis die Autorin / der Autor den Beitrag oder das Konto löscht | Supabase (EU): Datenbank und Storage |
+| Eigenes Profil zeigen, damit Mitglieder sich finden (PROJ-4) | Pflicht: Vorname, Nachname, Studiengang, Jahrgang (Studienbeginn). Freiwillig: Beruf/Firma, Kurzvorstellung, LinkedIn-Link, Interessen, Stadt, Profilfoto; Sichtbarkeits-Einstellungen | registrierte Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Zweck der Mitgliedschaft: gefunden werden); freiwillige Felder entscheidet das Mitglied selbst und kann sie jederzeit entfernen | bis das Mitglied das Feld leert bzw. das Foto entfernt, spätestens bis zur Kontolöschung; Konten werden nicht wegen Inaktivität gelöscht (Entscheidung des Teams 2026-11-16) | Supabase (EU): Datenbank und Storage |
 
-| Purpose | Data | Whose | Why it is lawful | Retention | Processors involved |
-|---------|------|-------|------------------|-----------|---------------------|
-| _Run user accounts_ | _Email, password hash, display name_ | _Registered users_ | _GDPR: Art. 6(1)(b) contract · DSG: expected purpose, no justification needed_ | _Until account deletion_ | _Supabase (EU)_ |
-| _..._ | _..._ | _..._ | _..._ | _..._ | _..._ |
+## Besondere Kategorien (Art. 9 DSGVO)
 
-## Sensitive data
+- Keine geplant. **Aber:** Die freie Kurzvorstellung kann Gesundheit, Religion o. Ä. enthalten, wenn Mitglieder sie selbst hineinschreiben. Ein Hinweis am Feld lenkt davon weg (vorgeschlagen als AC).
+- Profilfotos sind keine biometrischen Daten im Sinne von Art. 9, solange sie nicht zur eindeutigen Identifizierung technisch ausgewertet werden (ErwG 51). Es gibt keine Gesichtserkennung und soll keine geben.
 
-_Health, biometrics, genetics, ethnicity, political opinion, religion, trade union membership, sex life or orientation, criminal matters — and, under the Swiss DSG, social-assistance measures and administrative proceedings (Art. 9 GDPR · Art. 5 lit. c DSG). These carry much stricter rules — usually explicit consent. List them separately so nobody overlooks them, or write "none"._
+## Auftragsverarbeiter
 
-- _none_
+| Dienst | Was er verarbeitet | Region | AVV unterschrieben | Außerhalb sicherer Drittländer? |
+|--------|--------------------|--------|--------------------|---------------------------------|
+| Supabase | alle App-Daten: Konten, Profile, Fotos, später Chats | eu-central-1 (Frankfurt), Testprojekt am 2026-11-16 geprüft; Live-Projekt noch nicht angelegt | ☐ | US-Unternehmen, Hosting in der EU |
+| Cloudflare (Turnstile) | IP und Browser-Merkmale beim Anmelden und Registrieren | weltweit | ☐ | US-Unternehmen (EU-US Data Privacy Framework prüfen) |
+| Brevo | Mails: Meldungen an die Moderation (PROJ-7), später auch Bestätigungs- und Passwort-Mails | EU (Frankreich) | ☐ | nein |
+| Hostinger | Anfragen, Server-Logs | EU, Rechenzentrum beim Buchen wählen (gewählt 2026-12-07) | ☐ | nein, wenn EU-Rechenzentrum |
 
-## Processors (Auftragsverarbeiter · Auftragsbearbeiter)
+## Betroffenenrechte – wie die Plattform sie erfüllt
 
-_Every external service that touches personal data on your behalf (Art. 28 GDPR · Art. 9 DSG). Each needs a data processing agreement (AVV / DPA) — normally a checkbox or a downloadable document in the provider's dashboard. Under the DSG the countries you export to also have to be named in the privacy policy._
+Frist: **ein Monat** (Art. 12 Abs. 3 DSGVO), bei komplexen Fällen um zwei Monate verlängerbar, wenn man das innerhalb des ersten Monats mitteilt.
 
-| Service | What it processes | Region | DPA signed | Outside the adequate countries? |
-|---------|-------------------|--------|------------------|----------------|
-| _Supabase_ | _All application data_ | _eu-central-1 (Frankfurt)_ | _☐_ | _US company, EU hosting_ |
-| _Vercel_ | _Requests, logs_ | _..._ | _☐_ | _..._ |
-| _Sentry_ | _Error reports (scrubbed)_ | _..._ | _☐_ | _..._ |
+| Recht | DSGVO | Wie die Plattform es erfüllt |
+|-------|-------|------------------------------|
+| Auskunft / Kopie | Art. 15 | auf Anfrage per E-Mail an den Verantwortlichen, innerhalb eines Monats (kein Download in der App, Entscheidung des Teams 2026-11-16) |
+| Berichtigung | Art. 16 | Mitglied bearbeitet sein Profil selbst (PROJ-4) |
+| Löschung | Art. 17 | „Konto löschen" entfernt Konto, Profil und Foto (PROJ-2, PROJ-4 EC-7) |
+| Datenübertragbarkeit | Art. 20 | auf Anfrage per E-Mail, als maschinenlesbare Datei (z. B. JSON) |
+| Widerspruch | Art. 21 | freiwillige Felder leeren bzw. auf „nicht öffentlich" stellen; sonst per E-Mail an den Verantwortlichen |
 
-## Data subject rights — how they are served
+## Offene Punkte
 
-_Which part of the app actually delivers each right. "By email, manually" is a valid answer for a small product; leaving it blank is not._
+- [x] Verantwortlicher geklärt → der Studiengangsleiter als Privatperson (2026-11-16)
+- [ ] Name, Anschrift und Kontakt des Verantwortlichen für Impressum und Datenschutzerklärung
+- [x] Logo der DHBW → wird nicht verwendet; die Seite hat nur den eigenen Schriftzug „digital.connect“ (Team, 2026-12-07)
+- [ ] Mit der DHBW klären, ob der Name „DHBW Mannheim“ (z. B. im Seitentitel) für eine privat betriebene Plattform genannt werden darf
+- [ ] AVV mit Supabase, Cloudflare, Hostinger und Brevo abschließen – durch den Studiengangsleiter in seinen eigenen Konten (`docs/go-live-uebergabe.md`)
+- [ ] Live-Supabase-Projekt ebenfalls in eu-central-1 anlegen
+- [ ] Studentische Hilfskraft für die Moderation: schriftlich zur Vertraulichkeit verpflichten (sie sieht Meldungen mit personenbezogenen Daten) und festlegen, wie lange Meldungen aufbewahrt werden
+- [ ] Ablauf für Auskunftsanfragen festlegen: wer beantwortet E-Mails, wie werden die Daten zusammengestellt (es gibt keinen Download in der App)
+- [ ] Datenschutzerklärung und Impressum vor dem Livegang (Seiten `/datenschutz` und `/impressum` sind noch Platzhalter)
+- [x] Löschfrist für inaktive Konten → keine; Konten bleiben, bis das Mitglied sie löscht (Entscheidung des Teams 2026-11-16). Die Datenschutzerklärung muss das so nennen.
 
-| Right | GDPR | DSG | How this product delivers it |
-|-------|------|-----|------------------------------|
-| Access / copy | Art. 15 | Art. 25 | _..._ |
-| Rectification | Art. 16 | Art. 32 | _..._ |
-| Erasure | Art. 17 | Art. 32 / Art. 6 Abs. 4 | _..._ |
-| Portability | Art. 20 | Art. 28 (narrower) | _..._ |
-| Objection | Art. 21 | Art. 30 Abs. 2 | _..._ |
+## Für Anwalt bzw. Datenschutzbeauftragten
 
-> Deadline: **one calendar month** under the GDPR (Art. 12(3), extendable by two for complex cases if the person is told within the first), **30 days** under the DSG (Art. 25 Abs. 7).
-
-## Open points
-
-_What is still unresolved, and who resolves it. `/dsgvo` adds items here; they leave when they are actually done._
-
-- [ ] _e.g. AVV with Sentry not yet signed_
-- [ ] _e.g. Retention period for uploaded files never decided_
-
-## For a lawyer / data protection officer or advisor
-
-_Questions that need a human. Keep the context with each question so it can be asked without re-explaining the product._
-
-- _e.g. Our free tier keeps analytics data for 24 months on legitimate interest — is that defensible for a B2C product with no login requirement?_
-
----
-
-_Run `/dsgvo` to create the first version of this record, and again whenever a feature changes what personal data the product holds._
+1. **Private Verantwortung:** Der Studiengangsleiter betreibt die Plattform als Privatperson, aber mit dem Namen der DHBW Mannheim und für deren Studierende. Haftet er persönlich, und braucht er die Zustimmung der Hochschule für Name und Logo?
+2. **Profilfoto:** Das Team möchte, dass das Foto „mit der Mitgliedschaft eingewilligt" ist. Eine Einwilligung, die an die Mitgliedschaft gekoppelt ist, gilt nach Art. 7 Abs. 4 DSGVO nicht als freiwillig. Vorschlag: Das Foto bleibt freiwillig, das Hochladen ist die Entscheidung des Mitglieds, Rechtsgrundlage ist die Mitgliedschaft (Art. 6 Abs. 1 lit. b) mit einem Hinweis beim Hochladen. Trägt das?
+4. **Bilder mit anderen Personen in Wissensbeiträgen und Gruppenbildern:** Mitglieder werden beim Hochladen darauf hingewiesen, Personen nur mit deren Einverständnis zu zeigen. Reicht dieser Hinweis, oder braucht es eine Meldemöglichkeit für Abgebildete (z. B. über die Moderations-Mail)?
+3. **Inaktive Konten:** Das Team behält Konten unbegrenzt, auch wenn sie nie wieder genutzt werden. Ist das mit dem Grundsatz der Speicherbegrenzung (Art. 5 Abs. 1 lit. e) vertretbar, solange die Datenschutzerklärung es nennt und Mitglieder jederzeit selbst löschen können?

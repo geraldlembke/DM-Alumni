@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJ-2 · Login-Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rot: #E2001A; --rot-dunkel: #B80016; --rot-zart: #FCE4E7;
+    --schwarz: #141516; --grau: #6B757C; --hellgrau: #EDEEEF; --hellgrau-2: #E2E4E6;
+    --linie: #DADDDF; --leise: #5C666D; --radius: 16px;
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--schwarz); font: 400 16px/1.55 var(--font); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--rot); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+  /* Preview chrome */
+  .pv { background: var(--schwarz); color: #fff; position: sticky; top: 0; z-index: 10; }
+  .pv .wrap { display: flex; gap: 6px; align-items: center; min-height: 52px; overflow-x: auto; white-space: nowrap; }
+  .pv b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; }
+  .pv button { font: 600 12px var(--font); text-transform: uppercase; letter-spacing: .03em; border: 1px solid #444; background: transparent; color: #ccc; border-radius: 999px; height: 32px; padding: 0 12px; cursor: pointer; }
+  .pv button[aria-pressed="true"] { background: var(--rot); border-color: var(--rot); color: #fff; }
+  .note { background: var(--rot-zart); font-size: 13px; }
+  .note .wrap { padding-top: 10px; padding-bottom: 10px; }
+
+  /* Site header/footer as built in PROJ-1 */
+  header.site { border-bottom: 1px solid var(--linie); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { display: grid; place-items: center; height: 40px; width: 96px; border: 1px dashed var(--grau); background: var(--hellgrau); border-radius: 10px; font-size: 12px; font-weight: 600; letter-spacing: .15em; color: var(--leise); text-decoration: none; text-transform: uppercase; }
+  .navr { display: flex; align-items: center; gap: 18px; }
+  footer.site { border-top: 1px solid var(--linie); margin-top: 40px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; padding-bottom: 44px; font-size: 13px; color: var(--leise); }
+  footer.site nav { display: flex; gap: 20px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--schwarz); }
+
+  /* Design-system pieces */
+  .display { font-family: var(--display); font-weight: 300; text-transform: lowercase; letter-spacing: -0.035em; line-height: .88; }
+  .meta { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  .btn { font: 500 14px/1 var(--font); height: 44px; padding: 0 8px 0 20px; border-radius: 999px; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; }
+  .btn .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+  .btn-rot { background: var(--rot); color: #fff; } .btn-rot .dot { background: #fff; color: var(--rot); }
+  .btn-rot:hover { background: var(--rot-dunkel); }
+  .btn-schwarz { background: var(--schwarz); color: #fff; } .btn-schwarz .dot { background: var(--rot); color: #fff; }
+  .btn-grau { background: var(--hellgrau); color: var(--schwarz); } .btn-grau .dot { background: var(--schwarz); color: #fff; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+  .link { background: none; border: 0; padding: 0; font: 500 14px var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: var(--schwarz); }
+  .link:hover { color: var(--rot); }
+
+  .field { display: grid; gap: 8px; }
+  .field label, .lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .field label em { color: var(--rot); font-style: normal; }
+  .inp { position: relative; }
+  .inp input { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--hellgrau); padding: 0 20px; font: inherit; }
+  .inp input:focus { outline: none; background: #fff; box-shadow: 0 0 0 1.5px var(--schwarz); }
+  .inp.pw input { padding-right: 120px; }
+  .inp .show { position: absolute; right: 6px; top: 6px; height: 36px; border-radius: 999px; border: 0; background: #fff; padding: 0 14px; font: 600 11px var(--font); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+  .field.err .inp input { background: #fff; box-shadow: 0 0 0 1.5px var(--rot); }
+  .hint { font-size: 13px; color: var(--leise); padding-left: 20px; }
+  .msg { font-size: 13px; color: var(--rot-dunkel); font-weight: 500; padding-left: 20px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--rot); margin-top: 2px; flex-shrink: 0; }
+  .captcha { display: flex; align-items: center; gap: 12px; width: 300px; max-width: 100%; height: 65px; border: 1px solid var(--linie); border-radius: 6px; padding: 0 14px; font-size: 14px; background: #fafafa; }
+  .captcha i { width: 24px; height: 24px; border-radius: 50%; background: #1A9F4A; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 13px; }
+  .captcha small { margin-left: auto; font-size: 10px; color: var(--leise); text-align: right; line-height: 1.2; }
+
+  .alert { display: flex; gap: 14px; align-items: flex-start; border-radius: var(--radius); padding: 16px 18px; font-size: 14px; }
+  .alert .ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-weight: 700; }
+  .alert-ok { background: var(--schwarz); color: #fff; } .alert-ok .ic { background: var(--rot); }
+  .alert-err { background: var(--rot-zart); } .alert-err .ic { background: var(--rot); color: #fff; }
+  .alert-info { background: var(--hellgrau); } .alert-info .ic { background: var(--schwarz); color: #fff; }
+
+  /* Page layout */
+  .page { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
+  @media (min-width: 900px) { .page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; padding-top: 64px; } }
+  .page h1 { font-size: clamp(64px, 10vw, 140px); }
+  .page .intro { margin-top: 18px; color: var(--leise); max-width: 34ch; }
+  .card { background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); display: grid; gap: 20px; }
+  .card .alt { font-size: 14px; color: var(--leise); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+
+  .konto-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) { .konto-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tile { border-radius: var(--radius); padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .tile h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; }
+  .tile p { font-size: 13px; opacity: .85; margin-top: 6px; }
+  .t-grau { background: var(--hellgrau); } .t-rot { background: var(--rot); color: #fff; } .t-schwarz { background: var(--schwarz); color: #fff; }
+
+  dialog { border: 0; border-radius: var(--radius); padding: 28px; max-width: 440px; width: calc(100% - 32px); }
+  dialog::backdrop { background: rgba(20,21,22,.55); }
+  dialog h2 { font-size: 22px; margin-bottom: 8px; }
+  dialog p { color: var(--leise); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="pv"><div class="wrap" role="toolbar" aria-label="Vorschau-Seiten">
+  <b>Vorschau PROJ-2</b>
+  <button data-s="registrieren" aria-pressed="true">Registrieren</button>
+  <button data-s="registriert" aria-pressed="false">Mail unterwegs</button>
+  <button data-s="anmelden" aria-pressed="false">Anmelden</button>
+  <button data-s="anmelden-fehler" aria-pressed="false">Anmelden: Fehler</button>
+  <button data-s="unbestaetigt" aria-pressed="false">Nicht bestätigt</button>
+  <button data-s="gesperrt" aria-pressed="false">Zu viele Versuche</button>
+  <button data-s="vergessen" aria-pressed="false">Passwort vergessen</button>
+  <button data-s="bestaetigen" aria-pressed="false">Link: bestätigen</button>
+  <button data-s="abgelaufen" aria-pressed="false">Link abgelaufen</button>
+  <button data-s="passwort-neu" aria-pressed="false">Neues Passwort</button>
+  <button data-s="konto" aria-pressed="false">Konto</button>
+</div></div>
+<div class="note"><div class="wrap">Statische Vorschau ohne Funktion – zeigt Aufbau und Look der Seiten aus dem Design von PROJ-2. Alle Namen und Adressen sind Beispiele.</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#">Logo</a>
+  <div class="navr"><button class="link" data-go="anmelden">Anmelden</button><button class="btn btn-rot" data-go="registrieren">Registrieren <span class="dot">→</span></button></div>
+</div></header>
+
+<main class="wrap">
+
+  <!-- Registrieren -->
+  <section class="screen on" id="registrieren">
+    <div class="page">
+      <div><h1 class="display">registrieren</h1><p class="intro">Für Studis und Alumni der Digitalen Medien an der DHBW Mannheim. Kostenlos.</p></div>
+      <form class="card" onsubmit="return false" method="post">
+        <div class="field"><label for="r1">E-Mail <em>*</em></label><div class="inp"><input id="r1" type="email" autocomplete="email" placeholder="z. B. lea.mueller@web.de"></div></div>
+        <div class="field"><label for="r2">Passwort <em>*</em></label><div class="inp pw"><input id="r2" type="password" autocomplete="new-password" placeholder="mindestens 8 Zeichen"><button type="button" class="show" aria-pressed="false">Anzeigen</button></div><p class="hint">Mindestens 8 Zeichen.</p></div>
+        <label class="check"><input type="checkbox"> <span>Ich akzeptiere die <a href="#">Nutzungsbedingungen</a>. Wie wir mit deinen Daten umgehen, steht in der <a href="#">Datenschutzerklärung</a>.</span></label>
+        <div class="captcha"><i>✓</i> Erfolg! <small>Cloudflare<br>Turnstile</small></div>
+        <div class="row"><button class="btn btn-rot" data-go="registriert">Registrieren <span class="dot">→</span></button></div>
+        <p class="alt">Schon dabei? <button type="button" class="link" data-go="anmelden">Anmelden</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Registriert: Mail unterwegs -->
+  <section class="screen" id="registriert">
+    <div class="page">
+      <div><h1 class="display">fast geschafft</h1><p class="intro">Nur noch ein Klick in deinem Postfach.</p></div>
+      <div class="card">
+        <div class="alert alert-ok" role="status"><span class="ic">✓</span><span><b>Schau in dein Postfach.</b> Wir haben dir einen Bestätigungslink geschickt. Mit einem Klick darauf ist dein Konto aktiv.</span></div>
+        <p class="alt">Keine Mail bekommen? Schau auch im Spam-Ordner nach.</p>
+        <div class="row"><button class="btn btn-grau">Erneut senden <span class="dot">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anmelden -->
+  <section class="screen" id="anmelden">
+    <div class="page">
+      <div><h1 class="display">anmelden</h1><p class="intro">Schön, dass du wieder da bist.</p></div>
+      <form class="card" onsubmit="return false" method="post">
+        <div class="field"><label for="a1">E-Mail</label><div class="inp"><input id="a1" type="email" autocomplete="username email" placeholder="z. B. lea.mueller@web.de"></div></div>
+        <div class="field"><label for="a2">Passwort</label><div class="inp pw"><input id="a2" type="password" autocomplete="current-password"><button type="button" class="show" aria-pressed="false">Anzeigen</button></div></div>
+        <div class="row" style="justify-content:space-between"><button type="button" class="link" data-go="vergessen">Passwort vergessen?</button></div>
+        <div class="captcha"><i>✓</i> Erfolg! <small>Cloudflare<br>Turnstile</small></div>
+        <div class="row"><button class="btn btn-rot" data-go="konto">Anmelden <span class="dot">→</span></button></div>
+        <p class="alt">Noch kein Konto? <button type="button" class="link" data-go="registrieren">Registrieren</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Anmelden: Fehler -->
+  <section class="screen" id="anmelden-fehler">
+    <div class="page">
+      <div><h1 class="display">anmelden</h1><p class="intro">Bei falschem Passwort und unbekannter Adresse steht immer dieselbe Meldung.</p></div>
+      <form class="card" onsubmit="return false">
+        <div class="alert alert-err" role="alert"><span class="ic">!</span><span><b>E-Mail oder Passwort stimmt nicht.</b> Prüf deine Eingabe oder setz dein Passwort zurück.</span></div>
+        <div class="field"><label for="f1">E-Mail</label><div class="inp"><input id="f1" type="email" value="lea.mueller@web.de"></div></div>
+        <div class="field"><label for="f2">Passwort</label><div class="inp pw"><input id="f2" type="password"><button type="button" class="show">Anzeigen</button></div></div>
+        <div class="row" style="justify-content:space-between"><button type="button" class="link" data-go="vergessen">Passwort vergessen?</button></div>
+        <div class="row"><button class="btn btn-rot">Anmelden <span class="dot">→</span></button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Nicht bestätigt -->
+  <section class="screen" id="unbestaetigt">
+    <div class="page">
+      <div><h1 class="display">anmelden</h1><p class="intro">Passwort richtig, aber die Adresse ist noch nicht bestätigt.</p></div>
+      <div class="card">
+        <div class="alert alert-info" role="alert"><span class="ic">i</span><span><b>Bestätige zuerst deine E-Mail-Adresse.</b> Klick auf den Link in der Mail, die wir dir nach der Registrierung geschickt haben.</span></div>
+        <div class="row"><button class="btn btn-schwarz" data-go="registriert">Bestätigungslink erneut senden <span class="dot">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gesperrt -->
+  <section class="screen" id="gesperrt">
+    <div class="page">
+      <div><h1 class="display">kurze pause</h1><p class="intro">Nach 5 Fehlversuchen in 15 Minuten.</p></div>
+      <div class="card">
+        <div class="alert alert-err" role="alert"><span class="ic">!</span><span><b>Zu viele Versuche.</b> Versuch es in 15 Minuten erneut. Wenn du dein Passwort nicht mehr weißt, setz es zurück.</span></div>
+        <div class="row"><button class="btn btn-grau" data-go="vergessen">Passwort vergessen <span class="dot">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passwort vergessen -->
+  <section class="screen" id="vergessen">
+    <div class="page">
+      <div><h1 class="display">passwort vergessen</h1><p class="intro">Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p></div>
+      <form class="card" onsubmit="return false" method="post">
+        <div class="field"><label for="v1">E-Mail <em>*</em></label><div class="inp"><input id="v1" type="email" autocomplete="email" placeholder="z. B. lea.mueller@web.de"></div></div>
+        <div class="captcha"><i>✓</i> Erfolg! <small>Cloudflare<br>Turnstile</small></div>
+        <div class="row"><button class="btn btn-rot" id="vsend">Link senden <span class="dot">→</span></button></div>
+        <div class="alert alert-ok" role="status" id="vok" hidden><span class="ic">✓</span><span><b>Schau in dein Postfach.</b> Wenn es ein Konto zu dieser Adresse gibt, haben wir dir einen Link geschickt.</span></div>
+        <p class="alt"><button type="button" class="link" data-go="anmelden">Zurück zur Anmeldung</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bestätigen -->
+  <section class="screen" id="bestaetigen">
+    <div class="page">
+      <div><h1 class="display">bestätigen</h1><p class="intro">Hier landet man über den Link aus der Mail.</p></div>
+      <div class="card">
+        <p>Ein Klick, und dein Konto bei digital.connect ist aktiv.</p>
+        <div class="row"><button class="btn btn-rot" data-go="konto">E-Mail bestätigen <span class="dot">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abgelaufen -->
+  <section class="screen" id="abgelaufen">
+    <div class="page">
+      <div><h1 class="display">link abgelaufen</h1><p class="intro">Der Link ist zu alt oder wurde schon benutzt.</p></div>
+      <form class="card" onsubmit="return false">
+        <div class="alert alert-err" role="alert"><span class="ic">!</span><span><b>Dieser Link funktioniert nicht mehr.</b> Fordere einfach einen neuen an.</span></div>
+        <div class="field"><label for="x1">E-Mail <em>*</em></label><div class="inp"><input id="x1" type="email" placeholder="z. B. lea.mueller@web.de"></div></div>
+        <div class="captcha"><i>✓</i> Erfolg! <small>Cloudflare<br>Turnstile</small></div>
+        <div class="row"><button class="btn btn-rot" data-go="registriert">Neuen Link senden <span class="dot">→</span></button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Neues Passwort -->
+  <section class="screen" id="passwort-neu">
+    <div class="page">
+      <div><h1 class="display">neues passwort</h1><p class="intro">Danach wirst du auf allen anderen Geräten abgemeldet.</p></div>
+      <form class="card" onsubmit="return false" method="post">
+        <div class="field err"><label for="n1">Neues Passwort <em>*</em></label><div class="inp pw"><input id="n1" type="password" autocomplete="new-password" value="kurz"><button type="button" class="show" aria-pressed="false">Anzeigen</button></div><p class="msg">Dein Passwort braucht mindestens 8 Zeichen.</p></div>
+        <div class="row"><button class="btn btn-rot" data-go="konto">Passwort speichern <span class="dot">→</span></button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Konto -->
+  <section class="screen" id="konto">
+    <div style="padding-top:48px">
+      <h1 class="display" style="font-size:clamp(64px,10vw,140px)">mein konto</h1>
+      <p class="intro" style="margin:18px 0 28px;color:var(--leise)">Angemeldet als lea.mueller@web.de</p>
+      <div class="alert alert-ok" role="status" style="margin-bottom:18px"><span class="ic">✓</span><span><b>Willkommen!</b> Deine E-Mail-Adresse ist bestätigt.</span></div>
+      <div class="konto-grid">
+        <div class="tile t-grau"><div><h2>Meine Daten</h2><p>Alles, was wir über dich gespeichert haben, als Datei.</p></div><button class="btn btn-schwarz" style="align-self:flex-start">Herunterladen <span class="dot">↓</span></button></div>
+        <div class="tile t-schwarz"><div><h2>Abmelden</h2><p>Beendet deine Sitzung auf diesem Gerät.</p></div><button class="btn btn-rot" style="align-self:flex-start" data-go="anmelden">Abmelden <span class="dot">→</span></button></div>
+        <div class="tile t-rot"><div><h2>Konto löschen</h2><p>Löscht dein Konto und alle Daten sofort. Das lässt sich nicht rückgängig machen.</p></div><button class="btn btn-schwarz" style="align-self:flex-start" id="del">Konto löschen <span class="dot">→</span></button></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="dlg">
+  <h2>Konto wirklich löschen?</h2>
+  <p>Dein Konto, dein Profil und alle deine Daten werden sofort gelöscht. Das lässt sich nicht rückgängig machen.</p>
+  <div class="row" style="margin-top:22px"><button class="btn btn-rot" id="dlgyes">Endgültig löschen <span class="dot">→</span></button><button class="link" id="dlgno">Abbrechen</button></div>
+</dialog>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Alumni-Netzwerk MMK · MPG, DHBW Mannheim</span>
+  <nav><a href="#">FAQ</a><a href="#">Kontakt</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    document.querySelectorAll('.pv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === id)));
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.pv button').forEach(b => b.addEventListener('click', () => show(b.dataset.s)));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); show(b.dataset.go); }));
+  document.querySelectorAll('.show').forEach(b => b.addEventListener('click', () => {
+    const i = b.previousElementSibling, on = i.type === 'password';
+    i.type = on ? 'text' : 'password'; b.textContent = on ? 'Verbergen' : 'Anzeigen'; b.setAttribute('aria-pressed', String(on));
+  }));
+  document.getElementById('vsend').addEventListener('click', e => { e.preventDefault(); document.getElementById('vok').hidden = false; });
+  const dlg = document.getElementById('dlg');
+  document.getElementById('del').addEventListener('click', () => dlg.showModal());
+  document.getElementById('dlgno').addEventListener('click', () => dlg.close());
+  document.getElementById('dlgyes').addEventListener('click', () => { dlg.close(); show('registrieren'); });
+</script>
+</body>
+</html>

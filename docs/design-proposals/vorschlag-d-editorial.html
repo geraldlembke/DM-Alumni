@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschlag D · Editorial × Fokus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rot: #E2001A;
+    --rot-dunkel: #B80016;
+    --rot-zart: #FCE4E7;
+    --grau: #6B757C;
+    --hellgrau: #EDEEEF;
+    --hellgrau-2: #E2E4E6;
+    --linie: #DADDDF;
+    --schwarz: #141516;
+    --text: #141516;
+    --text-leise: #5C666D;
+    --radius: 16px;
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--text); font: 400 16px/1.55 var(--font); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--rot); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+  /* Typography system */
+  .display { font-family: var(--display); font-weight: 300; text-transform: lowercase; letter-spacing: -0.035em; line-height: .88; }
+  .caps { font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.05; }
+  .meta { font-size: 11px; font-weight: 500; letter-spacing: .02em; }
+  .num-head { display: flex; gap: 10px; align-items: flex-start; }
+  .num-head .n { font-family: var(--display); font-weight: 300; font-size: 48px; line-height: .9; }
+  .num-head a, .num-head span.t { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.05; text-decoration: underline; text-underline-offset: 3px; max-width: 14ch; text-transform: lowercase; }
+
+  .pbar { border-bottom: 1px solid var(--linie); font-size: 13px; }
+  .pbar .wrap { display: flex; gap: 20px; align-items: center; height: 44px; overflow-x: auto; white-space: nowrap; }
+  .pbar a { color: var(--text-leise); text-decoration: none; }
+  .pbar a[aria-current] { color: var(--text); font-weight: 600; }
+
+  /* Meta nav like the reference slides */
+  .metanav { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 18px 0; }
+  .metanav .mid { display: none; gap: 48px; }
+  @media (min-width: 860px) { .metanav { grid-template-columns: 1fr auto 1fr; } .metanav .mid { display: flex; } .metanav .end { justify-self: end; } }
+
+  /* Components */
+  .btn { font: 500 14px/1 var(--font); height: 44px; padding: 0 8px 0 18px; border-radius: 999px; border: 1px solid var(--text); display: inline-flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; background: #fff; color: var(--text); text-transform: uppercase; letter-spacing: .02em; transition: background .15s, color .15s; }
+  .btn .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; color: #fff; font-size: 13px; transition: transform .2s; }
+  .btn:hover .dot { transform: translateX(3px); }
+  .btn-rot { background: var(--rot); border-color: var(--rot); color: #fff; }
+  .btn-rot .dot { background: #fff; color: var(--rot); }
+  .btn-rot:hover { background: var(--rot-dunkel); border-color: var(--rot-dunkel); }
+  .btn-schwarz { background: var(--schwarz); border-color: var(--schwarz); color: #fff; }
+  .btn-schwarz .dot { background: var(--rot); }
+  .btn-plain { border: 0; padding: 0; height: auto; background: none; text-decoration: underline; text-underline-offset: 4px; text-transform: none; font-size: 15px; letter-spacing: 0; }
+
+  .toggle { display: inline-flex; width: 38px; height: 20px; border-radius: 999px; border: 1px solid var(--text); position: relative; vertical-align: middle; }
+  .toggle::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--rot); box-shadow: 0 0 0 3px rgba(226,0,26,.18); }
+
+  .star { width: 100%; height: 100%; }
+  .tile { border-radius: var(--radius); padding: 18px; background: var(--hellgrau); position: relative; overflow: hidden; }
+  .tile.rot { background: var(--rot); color: #fff; }
+  .tile.schwarz { background: var(--schwarz); color: #fff; }
+  .tile.weiss { background: #fff; border: 1px solid var(--linie); }
+  .stat b { font-weight: 300; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.04em; line-height: 1; display: block; }
+  .stat small { font-size: 12px; opacity: .85; display: block; margin-top: 6px; max-width: 18ch; }
+
+  .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  .tag.fill { background: var(--schwarz); color: #fff; border-color: var(--schwarz); }
+  .tag.demo { background: var(--rot); color: #fff; border-color: var(--rot); }
+
+  .field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+  .field label em { color: var(--rot); font-style: normal; }
+  .field input { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--hellgrau); padding: 0 20px; font: inherit; }
+  .field input:focus { outline: none; background: #fff; box-shadow: 0 0 0 1.5px var(--text); }
+  .field.err input { background: #fff; box-shadow: 0 0 0 1.5px var(--rot); }
+  .field .msg { font-size: 13px; color: var(--rot-dunkel); margin: 8px 0 0 20px; }
+
+  .toast { display: flex; gap: 14px; align-items: center; background: var(--schwarz); color: #fff; border-radius: var(--radius); padding: 14px 16px; font-size: 14px; }
+  .toast .ic { width: 30px; height: 30px; border-radius: 50%; background: var(--rot); display: grid; place-items: center; flex-shrink: 0; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs a { text-decoration: none; height: 34px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; border: 1px solid var(--linie); }
+  .tabs a[aria-current] { background: var(--schwarz); color: #fff; border-color: var(--schwarz); }
+
+  .photo { border-radius: 4px; background: #9AA1A6; position: relative; overflow: hidden; filter: grayscale(1); }
+  .photo::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(circle at 50% 38%, #E8E9EA 0 16%, transparent 16.5%),
+      radial-gradient(ellipse at 50% 100%, #2E3134 0 42%, transparent 42.5%),
+      linear-gradient(160deg, #C7CBCE, #7E868B); }
+  .photo span { position: absolute; left: 8px; bottom: 6px; font-size: 10px; color: #fff; opacity: .8; text-transform: uppercase; letter-spacing: .05em; }
+  .photo.round { border-radius: 50%; }
+  .photo.r { border-radius: var(--radius); }
+
+  .arrow-down { font-family: var(--display); font-weight: 300; font-size: 40px; line-height: 1; }
+
+  /* Styleguide layout */
+  .sg { padding: 24px 0 80px; }
+  .sg-hero { display: grid; gap: 24px; grid-template-columns: minmax(0,1fr); padding: 24px 0 40px; }
+  @media (min-width: 900px) { .sg-hero { grid-template-columns: 1.5fr 1fr; align-items: end; } }
+  .sg-hero h1 { font-size: clamp(72px, 15vw, 200px); }
+  .sg-hero p { color: var(--text-leise); max-width: 46ch; }
+  .sg-sec { display: grid; gap: 24px; grid-template-columns: minmax(0,1fr); padding: 40px 0; border-top: 1px solid var(--linie); }
+  @media (min-width: 900px) { .sg-sec { grid-template-columns: 260px minmax(0,1fr); } }
+  .sg-sec > h2 { font-size: clamp(48px, 6vw, 72px); }
+
+  .sw-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sw-grid .tile { min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; }
+  .sw-grid strong { font-weight: 500; font-size: 15px; text-transform: uppercase; }
+  .note { font-size: 13px; color: var(--text-leise); margin-top: 14px; max-width: 70ch; }
+
+  .tscale > div { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hellgrau); }
+  .tscale small { color: var(--text-leise); font-size: 12px; }
+
+  .comp-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .comp-grid > .tile { background: #fff; border: 1px solid var(--linie); }
+  .comp-grid h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-leise); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  /* ---------- Example page ---------- */
+  .divider { background: var(--schwarz); color: #fff; }
+  .divider .wrap { padding-top: 16px; padding-bottom: 16px; display: flex; align-items: center; gap: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+  .site-head { border-bottom: 1px solid var(--linie); }
+  .site-head .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .02em; line-height: 1.1; }
+  .logo svg { width: 32px; height: 32px; }
+  .site-head nav { display: none; gap: 28px; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+  .site-head nav a { text-decoration: none; color: var(--text-leise); }
+  .site-head nav a:hover { color: var(--text); }
+  .site-head .end { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  @media (min-width: 900px) { .site-head nav { display: flex; margin: 0 auto; } .site-head .end { margin-left: 0; } }
+  @media (max-width: 520px) { .site-head .end .btn-plain { display: none; } }
+
+  .hero { padding: 40px 0 24px; }
+  .hero h1 { font-size: clamp(76px, 17vw, 236px); display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .12em; }
+  .hero h1 .arr { font-size: .5em; font-weight: 300; }
+  .hero-band { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); margin-top: 20px; }
+  @media (min-width: 900px) { .hero-band { grid-template-columns: 1fr 1.6fr; align-items: end; } }
+  .hero-band p { font-size: 17px; max-width: 40ch; }
+  .hero-photo { height: clamp(200px, 30vw, 340px); }
+  .hero-photo::before { background:
+      radial-gradient(circle at 22% 40%, #EDEEEF 0 9%, transparent 9.5%),
+      radial-gradient(ellipse at 22% 100%, #2C2F32 0 22%, transparent 22.5%),
+      radial-gradient(circle at 52% 44%, #DADDDF 0 8%, transparent 8.5%),
+      radial-gradient(ellipse at 52% 100%, #3A3E41 0 20%, transparent 20.5%),
+      radial-gradient(circle at 80% 36%, #F3F4F4 0 10%, transparent 10.5%),
+      radial-gradient(ellipse at 80% 100%, #24272A 0 24%, transparent 24.5%),
+      linear-gradient(180deg, #B9BEC2, #868D92); }
+
+  .stats { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); padding: 10px 0 0; }
+  @media (min-width: 900px) { .stats { grid-template-columns: 1.3fr 1fr 1fr 0.55fr; } }
+  .stats .tile { min-height: 130px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .stats .rot .stat { display: flex; align-items: end; gap: 14px; }
+  .stats .star-tile { display: grid; place-items: center; }
+  .stats .star-tile svg { width: 56px; height: 56px; }
+
+  .sec { padding: 88px 0; }
+  .sec-grid { display: grid; gap: 32px; grid-template-columns: minmax(0,1fr); }
+
+  .what { display: grid; gap: 24px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 960px) { .what { grid-template-columns: 1fr 1.25fr; } }
+  .what h2 { font-size: clamp(72px, 11vw, 150px); text-align: right; }
+  @media (max-width: 959px) { .what h2 { text-align: left; } }
+  .toc { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  @media (min-width: 700px) { .toc { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .toc a { text-decoration: none; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s; }
+  .toc a:hover { transform: translateY(-4px); }
+  .toc .t { font-size: 12px; line-height: 1.35; }
+  .toc .t b { display: block; text-transform: uppercase; font-weight: 600; margin-top: 6px; font-size: 13px; }
+  .toc-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+
+  .how { display: grid; gap: 28px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 960px) { .how { grid-template-columns: 1fr 1fr 1.2fr; align-items: end; } }
+  .how h2 { font-size: clamp(64px, 9vw, 128px); }
+  .how .cols2 { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; font-size: 13px; color: var(--text-leise); }
+  .how .side { display: grid; gap: 14px; }
+  .how .label-r { font-size: 12px; font-weight: 600; text-transform: uppercase; text-align: right; line-height: 1.2; }
+
+  .jobs { display: grid; gap: 24px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 960px) { .jobs { grid-template-columns: 1.15fr 1fr; align-items: center; } }
+  .joblist { display: grid; gap: 8px; }
+  .job { display: grid; grid-template-columns: 120px minmax(0,1fr) 28px; gap: 14px; align-items: center; text-decoration: none; border-radius: 10px; padding: 14px 16px; background: var(--hellgrau); font-size: 13px; }
+  .job .k { font-size: 11px; font-weight: 600; text-transform: uppercase; line-height: 1.2; }
+  .job .go { width: 24px; height: 24px; border-radius: 50%; background: var(--schwarz); color: #fff; display: grid; place-items: center; font-size: 11px; }
+  .job.rot { background: var(--rot); color: #fff; }
+  .job.schwarz { background: var(--schwarz); color: #fff; }
+  .job.schwarz .go, .job.rot .go { background: #fff; color: var(--schwarz); }
+  .job.schwarz .go { background: var(--rot); color: #fff; }
+  @media (max-width: 520px) { .job { grid-template-columns: minmax(0,1fr) 28px; } .job .k { grid-column: 1 / -1; } }
+  .jobs h2 { font-size: clamp(36px, 4.6vw, 60px); }
+  .jobs .ph { height: 200px; margin-bottom: 24px; }
+
+  .stories { display: grid; gap: 24px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 960px) { .stories { grid-template-columns: 1fr 1.4fr; } }
+  .stories h2 { font-size: clamp(72px, 11vw, 150px); }
+  .pics { display: grid; gap: 10px; grid-template-columns: 1fr 1fr 1fr; align-items: end; }
+  .pics .photo:nth-child(1) { height: 220px; }
+  .pics .photo:nth-child(2) { height: 300px; }
+  .pics .photo:nth-child(3) { height: 180px; }
+  .quote-tile { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); margin-top: 10px; }
+  @media (min-width: 700px) { .quote-tile { grid-template-columns: 1fr auto; align-items: end; } }
+  .quote-tile blockquote { font-size: clamp(20px, 2.4vw, 28px); font-weight: 300; line-height: 1.2; text-transform: uppercase; letter-spacing: -0.01em; }
+
+  .join { display: grid; gap: 10px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 900px) { .join { grid-template-columns: 2fr 1fr; } }
+  .join .tile { padding: clamp(24px, 4vw, 44px); }
+  .join h2 { font-size: clamp(64px, 10vw, 140px); }
+  .join form { display: grid; gap: 14px; margin-top: 28px; max-width: 520px; }
+  .join .field input { background: rgba(255,255,255,.16); color: #fff; }
+  .join .field input::placeholder { color: rgba(255,255,255,.75); }
+  .join .field input:focus { box-shadow: 0 0 0 1.5px #fff; background: rgba(255,255,255,.22); }
+
+  /* Elements taken from proposal B */
+  .btn-grau { background: var(--hellgrau); border-color: var(--hellgrau); color: var(--text); }
+  .btn-grau .dot { background: var(--schwarz); }
+  .btn-grau:hover { background: var(--hellgrau-2); }
+  .btn-s { height: 36px; font-size: 12px; padding-left: 14px; }
+  .btn-s .dot { width: 22px; height: 22px; font-size: 11px; }
+  .chip { font: 600 13px/1 var(--font); padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--linie); cursor: pointer; color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--schwarz); color: #fff; border-color: var(--schwarz); }
+  .badge { font: 700 11px/1 var(--font); padding: 5px 8px; border-radius: 6px; letter-spacing: .04em; }
+  .b-neu { background: var(--rot); color: #fff; }
+  .ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0; background: var(--grau); }
+  .profile { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .profile b { display: block; font-size: 14px; }
+  .profile small { color: var(--text-leise); font-size: 12px; }
+  .bubble { background: var(--hellgrau); padding: 10px 14px; border-radius: 14px 14px 14px 4px; font-size: 13px; margin-top: 10px; }
+  .bubble.me { background: var(--rot-zart); color: var(--text); border-radius: 14px 14px 4px 14px; margin-left: 28px; }
+  .float { background: #fff; border-radius: var(--radius); padding: 14px; box-shadow: 0 18px 40px rgba(20,21,22,.14); }
+
+  .hero-photo-wrap { position: relative; }
+  .hero-photo-wrap .float { position: absolute; right: 16px; bottom: -28px; width: min(300px, 80%); transform: rotate(2deg); }
+  .hero-photo-wrap .float.job { left: 16px; right: auto; top: 16px; bottom: auto; width: auto; transform: rotate(-2deg); padding: 10px 14px; font-size: 13px; }
+  @media (max-width: 899px) { .hero-photo-wrap { margin-bottom: 36px; } }
+  .stats { margin-top: 40px; }
+
+  .finder { display: grid; gap: 10px; grid-template-columns: minmax(0,1fr); margin-top: 32px; }
+  @media (min-width: 960px) { .finder { grid-template-columns: 1.2fr 1fr; } }
+  .search { display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 6px 6px 6px 20px; }
+  .search input { flex: 1; border: 0; font: inherit; min-width: 0; height: 36px; background: transparent; }
+  .search input:focus { outline: none; }
+  .search:focus-within { box-shadow: 0 0 0 2px var(--text); }
+  .mlist { display: grid; gap: 8px; margin-top: 14px; }
+  .mlist .li { display: flex; align-items: center; gap: 10px; padding: 10px; background: #fff; border-radius: 12px; }
+  .mlist .li .profile { flex: 1; }
+  @media (max-width: 520px) {
+    .mlist .li .badge, .mlist .li .tag { display: none; }
+    .finder > .tile:first-child { padding: 12px; }
+    .search .btn { padding: 0 6px; gap: 0; font-size: 0; }
+  }
+  .map { position: relative; min-height: 360px; background-color: var(--hellgrau); background-image: radial-gradient(circle at 1px 1px, #CDD1D4 1.2px, transparent 0); background-size: 18px 18px; }
+  .pin { position: absolute; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .pin i { width: 22px; height: 22px; border-radius: 50%; background: var(--rot); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 11px; }
+  .pin.v i { background: var(--schwarz); }
+  .map .legend { position: absolute; left: 14px; bottom: 14px; font-size: 11px; background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 8px; }
+  .finder-head { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); align-items: end; }
+  @media (min-width: 900px) { .finder-head { grid-template-columns: 1.4fr 1fr; } }
+  .finder-head h2 { font-size: clamp(64px, 10vw, 140px); }
+
+  footer { padding: 32px 0 48px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-leise); }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="60"/><line x1="4" y1="32" x2="60" y2="32"/><line x1="12" y1="12" x2="52" y2="52"/><line x1="52" y1="12" x2="12" y2="52"/><line x1="21" y1="6" x2="43" y2="58"/><line x1="43" y1="6" x2="21" y2="58"/><line x1="6" y1="21" x2="58" y2="43"/><line x1="6" y1="43" x2="58" y2="21"/></g></symbol>
+</svg>
+
+<div class="pbar"><div class="wrap">
+  <b>Corporate-Design-Vorschläge</b>
+  <a href="index.html">Übersicht</a>
+  <a href="vorschlag-a-signal.html">A · Signal</a>
+  <a href="vorschlag-b-fokus.html">B · Fokus</a>
+  <a href="vorschlag-c-jahrgang.html">C · Jahrgang</a>
+  <a href="vorschlag-d-editorial.html" aria-current="page">D · Editorial × Fokus</a>
+</div></div>
+
+<!-- ================= STYLEGUIDE ================= -->
+<section class="sg"><div class="wrap">
+  <div class="metanav meta"><span>ALUMNI MMK · MPG</span><span class="mid"><span>Corporate Design</span><span>Vorschlag D</span><span>2026</span></span><span class="end">● Styleguide</span></div>
+
+  <div class="sg-hero">
+    <h1 class="display">design<br>system <span style="color:var(--rot)">↓</span></h1>
+    <div>
+      <p>Eure beiden Referenzen, kombiniert mit Vorschlag B. Aus den Referenzen kommen die riesigen, schmalen Headlines in Kleinbuchstaben, die Schwarz-Weiß-Fotos und die Kacheln in Hellgrau, DHBW-Rot und Schwarz. Aus B kommen die Schrift Plus Jakarta Sans, weiche Radien, schwebende Karten, Chat-Blasen und die Mitgliedersuche. Bunt ist nur das DHBW-Rot.</p>
+      <p style="margin-top:16px"><span class="toggle" aria-hidden="true"></span>&nbsp; <span class="meta">MAGAZIN × APP</span></p>
+    </div>
+  </div>
+
+  <div class="sg-sec">
+    <h2 class="display">farben</h2>
+    <div>
+      <div class="sw-grid">
+        <div class="tile rot"><strong>DHBW-Rot</strong><span>#E2001A<br>Haupt-Kachel, Hauptaktion</span></div>
+        <div class="tile" style="background:var(--rot-zart)"><strong style="color:var(--rot-dunkel)">Rot zart</strong><span>#FCE4E7<br>Eigene Chat-Nachrichten</span></div>
+        <div class="tile schwarz"><strong>Schwarz</strong><span>#141516<br>Akzent-Kachel, Text</span></div>
+        <div class="tile"><strong>Hellgrau</strong><span>#EDEEEF<br>Standard-Kachel, Felder</span></div>
+        <div class="tile" style="background:var(--grau);color:#fff"><strong>Grau</strong><span>#6B757C<br>Nebentext, Bildton</span></div>
+        <div class="tile weiss"><strong>Weiß</strong><span>#FFFFFF<br>Seitenhintergrund</span></div>
+      </div>
+      <p class="note">Wie in der Referenz entsteht der Rhythmus über Kacheln: Hellgrau trägt, Rot und Schwarz setzen Gewicht. Schwarz ist die Akzentfarbe für Kontrast-Kacheln und Nebenaktionen. Im Chat sind fremde Nachrichten hellgrau, die eigenen zartrot. Rot bleibt die einzige Buntfarbe und markiert Hauptaktionen und „Neu“. Fotos sind immer schwarz-weiß.</p>
+    </div>
+  </div>
+
+  <div class="sg-sec">
+    <h2 class="display">schrift</h2>
+    <div class="tscale">
+      <div><small>Display</small><span class="display" style="font-size:clamp(56px,9vw,110px)">gemeinsam</span></div>
+      <div><small>Kachel-Titel</small><span class="caps" style="font-size:32px;font-weight:300">Neu in der Jobbörse</span></div>
+      <div><small>Nummer</small><div class="num-head"><span class="n">1.</span><span class="t">profil anlegen und gefunden werden</span></div></div>
+      <div><small>Text · 16</small><span>Plus Jakarta Sans (aus Vorschlag B) für Fließtext und Kachel-Titel. Oswald 300 nur für große Headlines in Kleinbuchstaben – nie für Fließtext.</span></div>
+      <div><small>Meta · 11</small><span class="meta">ALUMNI MMK · MPG &nbsp;&nbsp; NETZWERK &nbsp;&nbsp; 2026</span></div>
+    </div>
+  </div>
+
+  <div class="sg-sec">
+    <h2 class="display">kompo&shy;nenten</h2>
+    <div class="comp-grid">
+      <div class="tile"><h3>Buttons</h3><div class="row"><a class="btn btn-rot" href="#">Profil anlegen <span class="dot">→</span></a><a class="btn btn-schwarz" href="#">Jobs finden <span class="dot">→</span></a><a class="btn btn-grau" href="#">Nachricht <span class="dot">→</span></a><a class="btn" href="#">Los geht's <span class="dot">●</span></a><a class="btn btn-plain" href="#">Abbrechen</a></div></div>
+      <div class="tile"><h3>Zahlen-Kacheln</h3><div class="row" style="flex-wrap:nowrap">
+        <div class="tile rot stat" style="flex:1"><b>+1.240</b><small>Mitglieder</small></div>
+        <div class="tile stat" style="flex:1;background:var(--hellgrau)"><b>86</b><small>offene Jobs</small></div>
+        <div class="tile schwarz" style="width:64px;display:grid;place-items:center;color:var(--rot)"><svg width="34" height="34"><use href="#star"/></svg></div>
+      </div></div>
+      <div class="tile"><h3>Tags &amp; Badges</h3><div class="row"><span class="tag fill">MMK</span><span class="tag">MPG</span><span class="tag">Jahrgang 2019</span><span class="badge b-neu">NEU</span><span class="tag demo">Demo</span></div></div>
+      <div class="tile"><h3>Filter-Chips</h3><div class="row"><button class="chip" aria-pressed="true">Alle</button><button class="chip" aria-pressed="false">MMK</button><button class="chip" aria-pressed="false">MPG</button><button class="chip" aria-pressed="false">Alumni</button></div></div>
+      <div class="tile"><h3>Chat-Karte</h3><div class="float" style="box-shadow:none;border:1px solid var(--linie)"><div class="profile"><span class="ava">TK</span><div><b>Tom Krause</b><small>MPG 2016 · PR-Berater</small></div></div><div class="bubble">Hast du Lust auf ein Praktikum bei uns?</div><div class="bubble me">Ja, total!</div></div></div>
+      <div class="tile"><h3>Navigation</h3><nav class="tabs" aria-label="Beispiel"><a href="#" aria-current="page">Dashboard</a><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a></nav></div>
+      <div class="tile"><h3>Formularfeld</h3><div class="field"><label for="d1">E-Mail <em>*</em></label><input id="d1" placeholder="z. B. lea.mueller@web.de"></div></div>
+      <div class="tile"><h3>Fehlerzustand</h3><div class="field err"><label for="d2">E-Mail <em>*</em></label><input id="d2" value="lea.mueller@" aria-invalid="true"><p class="msg">Bitte gib eine gültige E-Mail-Adresse ein.</p></div></div>
+      <div class="tile"><h3>Erfolgsmeldung</h3><div class="toast" role="status"><span class="ic" aria-hidden="true">✓</span><span><b>Profil angelegt.</b> Andere können dich jetzt finden.</span></div></div>
+      <div class="tile"><h3>Nummerierter Einstieg</h3><div class="num-head"><span class="n">2.</span><a href="#">direkt schreiben statt kontaktanfrage</a></div><p style="font-size:13px;color:var(--text-leise);margin-top:10px;max-width:34ch">Kleiner Text darunter, maximal drei Zeilen. Dann folgt der Pfeil nach unten.</p><div class="arrow-down" aria-hidden="true">↓</div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"><div class="wrap"><svg width="16" height="16" style="color:var(--rot)" aria-hidden="true"><use href="#star"/></svg> Beispielseite · Öffentliche Startseite</div></div>
+
+<!-- ================= EXAMPLE PAGE ================= -->
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15 L17 9 V33 L3 39Z" fill="#E2001A"/><path d="M13 11 L37 2 V27 L13 36Z" fill="#6B757C" style="mix-blend-mode:multiply"/></svg><span>Alumni<br>MMK · MPG</span></a>
+  <nav aria-label="Hauptnavigation"><a href="#">Netzwerk</a><a href="#">Jobs</a><a href="#">Wissen</a><a href="#">FAQ</a></nav>
+  <div class="end"><a class="btn btn-plain" href="#">Anmelden</a><a class="btn btn-rot" href="#">Mitmachen <span class="dot">→</span></a></div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="metanav meta" style="padding-top:0"><span>DHBW MANNHEIM</span><span class="mid"><span>Medien &amp; Kommunikation</span><span>MMK · MPG</span><span>seit 2014</span></span><span class="end">● Start</span></div>
+    <h1 class="display">gemeinsam<span class="arr">→</span></h1>
+    <div class="hero-band">
+      <div>
+        <p>Im Studium zusammen gewachsen – und danach nicht aus den Augen verloren. Das Netzwerk für Studis und Alumni aus MMK und MPG.</p>
+        <div class="row" style="margin-top:22px"><a class="btn btn-rot" href="#">Profil anlegen <span class="dot">→</span></a><a class="btn" href="#">Umschauen <span class="dot">●</span></a></div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="photo hero-photo" role="img" aria-label="Platzhalter für ein Schwarz-Weiß-Gruppenfoto"><span>S/W-Foto · Gruppe</span></div>
+        <div class="float job" aria-hidden="true"><span class="badge b-neu">NEU</span>&nbsp; Praktikum Kommunikation · Heidelberg</div>
+        <div class="float" aria-hidden="true">
+          <div class="profile"><span class="ava">TK</span><div><b>Tom Krause</b><small>MPG 2016 · PR-Berater</small></div></div>
+          <div class="bubble">Wir suchen noch eine Werkstudentin – Lust?</div>
+          <div class="bubble me">Ja! Ich schick dir mein Portfolio.</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats" aria-label="Zahlen (Demo)">
+      <div class="tile rot"><div class="stat"><b>+1.240</b><small>Studis &amp; Alumni sind schon dabei</small></div></div>
+      <div class="tile stat"><b>86</b><small>offene Jobs &amp; Praktika</small></div>
+      <div class="tile stat"><b>12</b><small>Jahrgänge an einem Ort <span class="tag demo" style="height:20px;margin-top:6px">Demo</span></small></div>
+      <div class="tile schwarz star-tile" style="color:var(--rot)"><svg aria-hidden="true"><use href="#star"/></svg></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="what">
+      <h2 class="display">was dich<br>erwartet</h2>
+      <div>
+        <div class="toc">
+          <a class="tile" href="#"><span class="meta">01</span><span class="t">Wer aus deinem Studiengang arbeitet wo – grob auf der Karte.<b>Mitglieder</b></span></a>
+          <a class="tile rot" href="#"><span class="meta">02</span><span class="t">Direkt schreiben, einzeln oder in der Jahrgangsgruppe.<b>Chats</b></span></a>
+          <a class="tile" href="#"><span class="meta">03</span><span class="t">Jobs, Praktika und Projekte von Alumni.<b>Jobbörse</b></span></a>
+          <a class="tile schwarz" href="#"><span class="meta">04</span><span class="t">Alumni-Stories und ehrliche Tipps.<b>Wissen</b></span></a>
+        </div>
+        <div class="toc-foot"><span class="caps" style="font-size:13px;font-weight:400">Alles an einem Ort. Ohne Hochglanz.</span><span class="toggle" aria-hidden="true"></span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="finder-head">
+      <h2 class="display">finde deine<br>leute</h2>
+      <p style="color:var(--text-leise);max-width:40ch">Nach Studiengang, Jahrgang oder Region filtern – und direkt eine Nachricht schreiben.</p>
+    </div>
+    <div class="finder">
+      <div class="tile">
+        <label class="search"><span aria-hidden="true">⌕</span><span style="position:absolute;left:-9999px">Mitglieder suchen</span><input placeholder="Name, Beruf oder Firma – z. B. „Motion Design“"><a class="btn btn-rot btn-s" href="#">Suchen <span class="dot">→</span></a></label>
+        <div class="row" style="margin-top:14px"><button class="chip" aria-pressed="true">Alle</button><button class="chip" aria-pressed="false">MMK</button><button class="chip" aria-pressed="false">MPG</button><button class="chip" aria-pressed="false">Studis</button><button class="chip" aria-pressed="false">Alumni</button></div>
+        <div class="mlist">
+          <div class="li"><div class="profile"><span class="ava" style="background:var(--rot)">LM</span><div><b>Lea Müller</b><small>UX Designerin · Mannheim</small></div></div><span class="tag fill">MMK '19</span><a class="btn btn-grau btn-s" href="#">Schreiben <span class="dot">→</span></a></div>
+          <div class="li"><div class="profile"><span class="ava">TK</span><div><b>Tom Krause</b><small>PR-Berater · Heidelberg</small></div></div><span class="tag">MPG '16</span><a class="btn btn-grau btn-s" href="#">Schreiben <span class="dot">→</span></a></div>
+          <div class="li"><div class="profile"><span class="ava" style="background:var(--schwarz)">SA</span><div><b>Selin Arslan</b><small>Studentin · 3. Semester</small></div></div><span class="badge b-neu">NEU</span><a class="btn btn-grau btn-s" href="#">Schreiben <span class="dot">→</span></a></div>
+        </div>
+      </div>
+      <div class="tile map" role="img" aria-label="Karte mit grober Verteilung der Mitglieder (Demo)">
+        <span class="pin" style="left:42%;top:46%"><i>38</i>Mannheim</span>
+        <span class="pin" style="left:56%;top:60%"><i>21</i>Heidelberg</span>
+        <span class="pin v" style="left:18%;top:18%"><i>9</i>Frankfurt</span>
+        <span class="pin" style="left:60%;top:22%"><i>6</i>Würzburg</span>
+        <span class="pin v" style="left:24%;top:76%"><i>14</i>Karlsruhe</span>
+        <span class="legend">Nur grobe Standorte, freiwillig · Demo</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="how">
+      <div class="side">
+        <div class="photo r" style="height:150px;width:150px" role="img" aria-label="Platzhalter Porträt"><span>S/W-Foto</span></div>
+        <div class="num-head"><span class="n">1.</span><a href="#">mit einem link per mail registrieren</a></div>
+      </div>
+      <div class="side">
+        <div class="num-head"><span class="n">2.</span><a href="#">profil anlegen – in zwei minuten</a></div>
+        <div class="cols2"><p>Nur das Nötigste: Name, Studiengang, Jahrgang. Alles andere ist freiwillig.</p><p>Den Standort gibst du nur grob an – und nur, wenn du willst.</p></div>
+        <div class="num-head"><span class="n">3.</span><a href="#">leute finden und direkt schreiben</a></div>
+      </div>
+      <div>
+        <h2 class="display">so geht's</h2>
+        <div class="arrow-down" aria-hidden="true" style="margin-top:16px">↓</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="jobs">
+      <div class="joblist">
+        <a class="job rot" href="#"><span class="k">Werkstudent*in<br>Social Media</span><span>Agentur Kreativkopf · Mannheim · Teilzeit</span><span class="go" aria-hidden="true">●</span></a>
+        <a class="job" href="#"><span class="k">Praktikum<br>Kommunikation</span><span>Stadtwerke · Heidelberg · ab März</span><span class="go" aria-hidden="true">●</span></a>
+        <a class="job rot" href="#"><span class="k">Junior Content<br>Producer</span><span>Verlagsgruppe · Remote · Vollzeit</span><span class="go" aria-hidden="true">●</span></a>
+        <a class="job schwarz" href="#"><span class="k">Projekt<br>Motion Design</span><span>Freelance · 4 Wochen · von Tom, MPG '16</span><span class="go" aria-hidden="true">●</span></a>
+      </div>
+      <div>
+        <div class="photo r ph" role="img" aria-label="Platzhalter Arbeitsplatz-Foto"><span>S/W-Foto · Arbeitsplatz</span></div>
+        <h2 class="caps" style="font-weight:300">Jobs von Leuten,<br>die hier studiert<br>haben</h2>
+        <div class="row" style="margin-top:20px"><a class="btn btn-schwarz" href="#">Alle Jobs <span class="dot">→</span></a><span class="tag demo">Demo</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="stories">
+      <div>
+        <h2 class="display">alumni<br>stories</h2>
+        <div class="num-head" style="margin-top:28px"><span class="n">4.</span><a href="#">vom praxissemester zur teamleitung</a></div>
+      </div>
+      <div>
+        <div class="pics" aria-hidden="true">
+          <div class="photo"><span>S/W</span></div><div class="photo"><span>S/W</span></div><div class="photo"><span>S/W</span></div>
+        </div>
+        <div class="tile quote-tile">
+          <blockquote>„Mein erster Job kam über eine Nachricht von jemandem drei Jahrgänge über mir.“</blockquote>
+          <div><span class="tag fill">MMK '18</span> <span class="tag demo">Demo</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="join">
+      <div class="tile rot">
+        <h2 class="display">dabei sein</h2>
+        <form method="post" onsubmit="return false" aria-label="Registrierung (Beispiel)">
+          <div class="field"><label for="d3">E-Mail <em style="color:#fff">*</em></label><input id="d3" type="email" placeholder="z. B. lea.mueller@web.de"></div>
+          <div class="row"><button class="btn btn-schwarz" type="submit">Link zuschicken <span class="dot">→</span></button><span style="font-size:13px">Kein Passwort – du bekommst einen Link per Mail.</span></div>
+        </form>
+      </div>
+      <div class="tile schwarz" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:220px">
+        <svg width="64" height="64" style="color:var(--rot)" aria-hidden="true"><use href="#star"/></svg>
+        <div><p class="caps" style="font-size:22px;font-weight:300">Fragen?</p><p style="font-size:14px;opacity:.8;margin-top:6px">Kurze Antworten findest du im FAQ.</p><p style="margin-top:14px"><a class="btn btn-rot" href="#">Zum FAQ <span class="dot">→</span></a></p></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Alumni-Netzwerk MMK · MPG, DHBW Mannheim</span>
+  <nav aria-label="Footer"><a href="#">FAQ</a><a href="#">Kontakt</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+</body>
+</html>
