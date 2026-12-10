@@ -3,6 +3,7 @@
 import 'server-only'
 
 const BREVO_ADRESSE = 'https://api.brevo.com/v3/smtp/email'
+const ABSENDER_NAME = 'Prof. Dr. Gerald Lembke'
 
 export type Mail = { an: string; betreff: string; text: string }
 
@@ -20,7 +21,7 @@ export async function mailSenden(mail: Mail): Promise<Versand> {
     method: 'POST',
     headers: { 'api-key': schluessel, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
-      sender: { email: absender, name: 'digital.connect' },
+      sender: { email: absender, name: ABSENDER_NAME },
       to: [{ email: mail.an }],
       subject: mail.betreff,
       textContent: mail.text,
@@ -46,7 +47,7 @@ export async function meldungMailSenden(meldung: Meldung): Promise<Versand> {
     method: 'POST',
     headers: { 'api-key': schluessel, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
-      sender: { email: absender, name: 'digital.connect' },
+      sender: { email: absender, name: ABSENDER_NAME },
       to: empfaenger.split(',').map((adresse) => ({ email: adresse.trim() })),
       templateId: Number(templateId),
       params: {
