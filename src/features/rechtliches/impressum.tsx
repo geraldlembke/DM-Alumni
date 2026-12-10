@@ -28,9 +28,10 @@ export function Impressum() {
       </Abschnitt>
       <Abschnitt titel="Hinweis">
         <p>
-          digital.connect ist ein privat betriebenes Netzwerk für Studierende und Alumni der DHBW-Absolventen, initiert und betrieben von Prof. Dr. Gerald
-          Lembke. Es ist kein offizielles Angebot der DHBW Mannheim.
+          digital.connect ist ein privat betriebenes Netzwerk für Studierende und Alumni der DHBW-Absolventen, initiiert und umgesetzt von Studierenden des
+          Kurses MMK24, weiter betrieben von Prof. Dr. Gerald Lembke. Es ist kein offizielles Angebot der DHBW Mannheim.
         </p>
+        <p>Wir danken der Hochschule für die technische und finanzielle Projektunterstützung.</p>
         <p>Beiträge, Profile und Nachrichten stammen von den Mitgliedern selbst. Hinweise auf problematische Inhalte nehmen wir gern per E-Mail entgegen.</p>
       </Abschnitt>
     </RechtlicheSeite>
