@@ -5,12 +5,11 @@
 export const BEISPIELTEXT = true
 
 export const ANBIETER = {
-  name: "[Vor- und Nachname]",
+  name: "Prof. Dr. Gerald Lembke",
   rolle: "Studiengangsleitung Digitale Medien (MMK/MPG) an der DHBW Mannheim – betreibt digital.connect privat",
-  strasse: "[Straße und Hausnummer]",
-  ort: "[PLZ Ort]",
-  email: "kontakt@example.org",
-  telefon: "[Telefonnummer, freiwillig]",
+  strasse: "c/o DHBW Mannheim, Digitale Medien – Medienmanagement und Kommunikation (MMK), Coblitzallee 1–9",
+  ort: "68163 Mannheim",
+  email: "Gerald.Lembke@dhbw.de",
 } as const
 
 export const HOSTING = "[Hosting-Anbieter und Serverstandort – wird beim Livegang festgelegt]"

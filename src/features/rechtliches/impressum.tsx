@@ -19,8 +19,6 @@ export function Impressum() {
       <Abschnitt titel="Kontakt">
         <p>
           E-Mail: <a href={`mailto:${ANBIETER.email}`}>{ANBIETER.email}</a>
-          <br />
-          Telefon: <Platzhalter>{ANBIETER.telefon}</Platzhalter>
         </p>
       </Abschnitt>
       <Abschnitt titel="Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV">
