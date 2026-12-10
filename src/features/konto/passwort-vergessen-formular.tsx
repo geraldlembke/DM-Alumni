@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { passwortVergessen, type FormularZustand } from "./konto.actions"
 import { abgesichert } from "@/lib/server-aktion"
+import { PASSWORT_VERGESSEN_EMAIL_KEY } from "./konto.rules"
 import { emailFelder, type EmailFelder } from "./konto.schema"
 import { beschreibung, Feld, feldKlassen, Meldung } from "@/components/formular-teile"
 import { TurnstileFeld } from "./turnstile-feld"
@@ -18,6 +19,16 @@ export function PasswortVergessenFormular() {
   const [botBereit, setBotBereit] = React.useState(false)
   const form = useForm<EmailFelder>({ resolver: zodResolver(emailFelder), mode: "onTouched", defaultValues: { email: "" } })
   const fehler = form.formState.errors.email?.message ?? zustand.feldFehler?.email
+
+  // Picked up once from a failed login (AC-23), then cleared so it is never reused on a later visit.
+  React.useEffect(() => {
+    const email = sessionStorage.getItem(PASSWORT_VERGESSEN_EMAIL_KEY)
+    if (email) {
+      form.setValue("email", email)
+      sessionStorage.removeItem(PASSWORT_VERGESSEN_EMAIL_KEY)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <form

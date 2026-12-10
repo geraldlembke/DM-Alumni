@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { anmelden, type FormularZustand } from "./konto.actions"
 import { abgesichert } from "@/lib/server-aktion"
+import { PASSWORT_VERGESSEN_EMAIL_KEY } from "./konto.rules"
 import { anmeldungFelder, type AnmeldungFelder } from "./konto.schema"
 import { BestaetigungErneutSenden } from "./bestaetigung-erneut-senden"
 import { beschreibung, Feld, feldKlassen, Meldung } from "@/components/formular-teile"
@@ -71,7 +72,14 @@ export function AnmeldeFormular({ weiter }: { weiter?: string }) {
           />
         </Feld>
 
-        <Link href="/passwort-vergessen" className="justify-self-start text-sm font-medium underline underline-offset-4 hover:text-primary">
+        <Link
+          href="/passwort-vergessen"
+          onClick={() => {
+            const email = form.getValues("email")
+            if (email) sessionStorage.setItem(PASSWORT_VERGESSEN_EMAIL_KEY, email)
+          }}
+          className="justify-self-start text-sm font-medium underline underline-offset-4 hover:text-primary"
+        >
           Passwort vergessen?
         </Link>
 

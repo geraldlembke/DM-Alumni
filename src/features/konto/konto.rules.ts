@@ -13,6 +13,10 @@ export const GESCHUETZTE_PFADE = ["/konto", "/dashboard", "/profil", "/netzwerk"
 // Pages a logged-in member does not need (app shell: login/sign-up disappear when logged in).
 export const NUR_AUSGELOGGT_PFADE = ["/anmelden", "/registrieren", "/passwort-vergessen"]
 
+// Carries the typed e-mail from a failed login to "Passwort vergessen" (AC-23) – sessionStorage, not
+// the URL, so the address never reaches a log or the browser history (security rules: no PII in URLs).
+export const PASSWORT_VERGESSEN_EMAIL_KEY = "dc.passwort-vergessen-email"
+
 // AC-8 and AC-9. Windows in seconds.
 export const THROTTLE = {
   fehlversuche: { art: "anmeldung", grenze: 5, fensterSekunden: 15 * 60 },
@@ -25,7 +29,8 @@ export const MELDUNGEN = {
   zuViele: "Zu viele Versuche. Versuch es in 15 Minuten erneut.",
   zuVieleIp: "Von deinem Netzwerk kamen gerade sehr viele Anfragen. Bitte versuch es in einer Stunde erneut.",
   nichtBestaetigt: "Bestätige zuerst deine E-Mail-Adresse. Klick auf den Link in der Mail, die wir dir nach der Registrierung geschickt haben.",
-  registriert: "Schau in dein Postfach – wir haben dir einen Bestätigungslink geschickt.",
+  registriert:
+    "Schau in dein Postfach für den Bestätigungslink. Hast du dich schon einmal registriert, kannst du dich direkt anmelden oder „Passwort vergessen“ nutzen.",
   linkGesendet: "Wenn es ein Konto zu dieser Adresse gibt, haben wir dir einen Link geschickt.",
   botSchutz: "Der Bot-Schutz hat nicht geklappt. Bitte lade die Seite neu und versuch es noch einmal.",
   technisch: "Da ist gerade etwas schiefgelaufen. Bitte versuch es gleich noch einmal.",
