@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: m.replace, push
 vi.mock("./wissen.actions", () => ({ beitragLoeschen: m.loeschen }))
 vi.mock("@/features/chats/chats.actions", () => ({ einzelchatOeffnen: m.oeffnen }))
 
-const lisa = { id: "u-2", vorname: "Lisa", nachname: "Müller", studiengang: "MMK" as const, anfangsjahr: 2021, stadt: null, beruf: "Social Media", kurzvorstellung: null, interessen: [], linkedin: null, fotoAdresse: null }
+const lisa = { id: "u-2", vorname: "Lisa", nachname: "Müller", studiengang: "MMK" as const, anfangsjahr: 2021, stadt: null, beruf: "Social Media", kurzvorstellung: null, interessen: [], linkedin: null, instagram: null, fotoAdresse: null }
 const beitrag = (id: string, werte: Partial<Beitrag> = {}): Beitrag => ({
   id,
   titel: `Beitrag ${id}`,

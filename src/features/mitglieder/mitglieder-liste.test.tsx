@@ -17,6 +17,7 @@ function mitglied(i: number, werte: Partial<Mitglied> = {}): Mitglied {
     kurzvorstellung: null,
     interessen: [],
     linkedin: null,
+    instagram: null,
     fotoAdresse: null,
     ...werte,
   }

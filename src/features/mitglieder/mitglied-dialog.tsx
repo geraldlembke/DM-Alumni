@@ -43,6 +43,7 @@ export function MitgliedDialog({ mitglied, ichId, onSchliessen }: { mitglied: Mi
                 kurzvorstellung: mitglied.kurzvorstellung,
                 interessen: mitglied.interessen,
                 linkedin: mitglied.linkedin,
+                instagram: mitglied.instagram,
                 fotoPfad: null,
               }}
               fotoAdresse={mitglied.fotoAdresse}

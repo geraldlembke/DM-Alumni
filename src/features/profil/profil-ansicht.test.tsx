@@ -13,10 +13,12 @@ const profil: Profil = {
   kurzvorstellung: "<script>alert(1)</script> Hallo!",
   interessen: ["UX", "Film"],
   linkedin: "https://www.linkedin.com/in/lea",
+  instagram: null,
   fotoPfad: null,
   stadtSichtbar: false,
   berufSichtbar: true,
   linkedinSichtbar: true,
+  instagramSichtbar: true,
 }
 
 describe("ProfilAnsicht", () => {

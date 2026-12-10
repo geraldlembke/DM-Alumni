@@ -20,6 +20,7 @@ export function ProfilAnsicht({ profil, fotoAdresse }: { profil: Profil | null; 
     !profil.stadtSichtbar && "stadt",
     !profil.berufSichtbar && "beruf",
     !profil.linkedinSichtbar && "linkedin",
+    !profil.instagramSichtbar && "instagram",
   ].filter((f): f is PrivatesFeld => Boolean(f))
 
   return (

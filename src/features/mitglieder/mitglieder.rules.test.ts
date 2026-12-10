@@ -13,6 +13,7 @@ function mitglied(id: string, werte: Partial<Mitglied>): Mitglied {
     kurzvorstellung: null,
     interessen: [],
     linkedin: null,
+    instagram: null,
     fotoAdresse: null,
     ...werte,
   }

@@ -74,9 +74,11 @@ export async function profilSpeichern(_vorher: ProfilZustand, formData: FormData
     kurzvorstellung: text(formData, 'kurzvorstellung'),
     interessen: formData.getAll('interessen').filter((w): w is string => typeof w === 'string'),
     linkedin: text(formData, 'linkedin'),
+    instagram: text(formData, 'instagram'),
     stadtSichtbar: formData.get('stadtSichtbar') === 'on',
     berufSichtbar: formData.get('berufSichtbar') === 'on',
     linkedinSichtbar: formData.get('linkedinSichtbar') === 'on',
+    instagramSichtbar: formData.get('instagramSichtbar') === 'on',
   })
   if (!eingabe.success) {
     const feldFehler: Record<string, string> = {}

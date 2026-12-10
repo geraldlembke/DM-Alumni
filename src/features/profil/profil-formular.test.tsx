@@ -25,10 +25,12 @@ const profil: Profil = {
   kurzvorstellung: null,
   interessen: [],
   linkedin: null,
+  instagram: null,
   fotoPfad: null,
   stadtSichtbar: false,
   berufSichtbar: true,
   linkedinSichtbar: true,
+  instagramSichtbar: true,
 }
 
 beforeEach(() => Object.values(m).forEach((f) => f.mockReset()))
@@ -39,8 +41,8 @@ describe("ProfilFormular", () => {
     for (const name of ["Vorname", "Nachname", "Jahrgang \\(Studienbeginn\\)"]) {
       expect(screen.getByLabelText(new RegExp(`^${name}`))).toHaveAttribute("aria-required", "true")
     }
-    // PROJ-4 AC-22: the year studies began.
-    expect(screen.getByLabelText(/^Jahrgang \(Studienbeginn\)/)).toHaveAttribute("placeholder", "z. B. 2024")
+    // PROJ-4 AC-22: a dropdown of years, starting at 2009.
+    expect(screen.getByRole("option", { name: "2009" })).toBeInTheDocument()
     // AC-31, AC-32
     expect(screen.getByLabelText(/^Jahrgang \(Studienbeginn\)/)).toHaveAccessibleDescription("Das Jahr, in dem du dein Studium begonnen hast.")
     expect(screen.getByRole("textbox", { name: /^Beruf und Unternehmen/ })).toHaveAttribute("placeholder", "z. B. Social Media Managerin bei Agentur X")

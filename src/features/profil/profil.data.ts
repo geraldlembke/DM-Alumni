@@ -9,7 +9,7 @@ import type { ProfilDaten } from './profil.schema'
 export { FOTO_BUCKET } from '@/lib/supabase/profilfoto'
 
 const SPALTEN =
-  'vorname, nachname, studiengang, anfangsjahr, beruf, stadt, kurzvorstellung, interessen, linkedin, foto_pfad, stadt_sichtbar, beruf_sichtbar, linkedin_sichtbar'
+  'vorname, nachname, studiengang, anfangsjahr, beruf, stadt, kurzvorstellung, interessen, linkedin, instagram, foto_pfad, stadt_sichtbar, beruf_sichtbar, linkedin_sichtbar, instagram_sichtbar'
 
 type Zeile = {
   vorname: string | null
@@ -21,10 +21,12 @@ type Zeile = {
   kurzvorstellung: string | null
   interessen: string[] | null
   linkedin: string | null
+  instagram: string | null
   foto_pfad: string | null
   stadt_sichtbar: boolean
   beruf_sichtbar: boolean
   linkedin_sichtbar: boolean
+  instagram_sichtbar: boolean
 }
 
 export function ausZeile(z: Zeile): Profil {
@@ -38,10 +40,12 @@ export function ausZeile(z: Zeile): Profil {
     kurzvorstellung: z.kurzvorstellung,
     interessen: z.interessen ?? [],
     linkedin: z.linkedin,
+    instagram: z.instagram,
     fotoPfad: z.foto_pfad,
     stadtSichtbar: z.stadt_sichtbar,
     berufSichtbar: z.beruf_sichtbar,
     linkedinSichtbar: z.linkedin_sichtbar,
+    instagramSichtbar: z.instagram_sichtbar,
   }
 }
 
@@ -57,9 +61,11 @@ export function zuZeile(d: ProfilDaten) {
     kurzvorstellung: d.kurzvorstellung,
     interessen: d.interessen,
     linkedin: d.linkedin,
+    instagram: d.instagram,
     stadt_sichtbar: d.stadtSichtbar,
     beruf_sichtbar: d.berufSichtbar,
     linkedin_sichtbar: d.linkedinSichtbar,
+    instagram_sichtbar: d.instagramSichtbar,
   }
 }
 

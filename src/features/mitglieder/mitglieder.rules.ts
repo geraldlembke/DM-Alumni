@@ -16,6 +16,7 @@ export type Mitglied = {
   kurzvorstellung: string | null
   interessen: string[]
   linkedin: string | null
+  instagram: string | null
   fotoAdresse: string | null
 }
 

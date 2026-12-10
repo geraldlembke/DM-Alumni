@@ -12,7 +12,7 @@ const beitrag = (id: string, werte: Partial<Beitrag> = {}): Beitrag => ({
   autorId: "u-2",
   inhalt: null,
   titelbild: null,
-  autor: { id: "u-2", vorname: "Lisa", nachname: "Müller", studiengang: "MMK", anfangsjahr: 2021, stadt: null, beruf: null, kurzvorstellung: null, interessen: [], linkedin: null, fotoAdresse: null },
+  autor: { id: "u-2", vorname: "Lisa", nachname: "Müller", studiengang: "MMK", anfangsjahr: 2021, stadt: null, beruf: null, kurzvorstellung: null, interessen: [], linkedin: null, instagram: null, fotoAdresse: null },
   ...werte,
 })
 

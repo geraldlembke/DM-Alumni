@@ -8,7 +8,7 @@ import type { Mitglied } from './mitglieder.rules'
 
 type Zeile = Omit<Mitglied, 'fotoAdresse' | 'interessen'> & { interessen: string[] | null; foto_pfad: string | null }
 
-const SPALTEN = 'id, vorname, nachname, studiengang, anfangsjahr, stadt, beruf, kurzvorstellung, interessen, linkedin, foto_pfad'
+const SPALTEN = 'id, vorname, nachname, studiengang, anfangsjahr, stadt, beruf, kurzvorstellung, interessen, linkedin, instagram, foto_pfad'
 
 async function alsMitglieder(zeilen: Zeile[]): Promise<Mitglied[]> {
   const fotos = await fotosSignieren(zeilen.map((z) => z.foto_pfad))

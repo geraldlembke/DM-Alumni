@@ -1,5 +1,7 @@
 import { z } from "zod"
-import { interessenBereinigen, MAX_INTERESSEN } from "./profil.rules"
+import { hoechstesAnfangsjahr, interessenBereinigen, MAX_INTERESSEN } from "./profil.rules"
+
+export { hoechstesAnfangsjahr }
 
 // Validation for the profile form. The same schema checks while typing (client) and in the
 // Server Action (server, AC-3). Form values are strings and booleans; the output is ready to store.
@@ -11,6 +13,7 @@ export const MELDUNGEN_PROFIL = {
   anfangsjahr: "Bitte gib das Jahr deines Studienbeginns ein (1990 bis {max}), z. B. 2024.",
   stadt: "Bitte nur den Ort angeben, ohne Straße oder Hausnummer.",
   linkedin: "Bitte gib einen LinkedIn-Link ein, der mit https://www.linkedin.com/ beginnt.",
+  instagram: "Bitte gib einen Instagram-Link ein, der mit https://www.instagram.com/ beginnt.",
   interesse: "Ein Schlagwort braucht 2 bis 30 Zeichen.",
   foto: "Bitte wähl ein Bild (JPG, PNG oder WebP) bis 5 MB.",
 } as const
@@ -25,15 +28,12 @@ function freiwillig(max: number, meldung?: string) {
     .transform(LEER_ZU_NULL)
 }
 
-/** AC-22: the year studies began – at most next year (people who start soon). */
-export function hoechstesAnfangsjahr(heute = new Date()) {
-  return heute.getFullYear() + 1
-}
-
 export const profilEingabe = z.object({
   vorname: z.string().trim().min(1, { error: MELDUNGEN_PROFIL.vorname }).max(50, { error: "Bitte höchstens 50 Zeichen." }),
   nachname: z.string().trim().min(1, { error: MELDUNGEN_PROFIL.nachname }).max(50, { error: "Bitte höchstens 50 Zeichen." }),
   studiengang: z.enum(["MMK", "MPG"], { error: MELDUNGEN_PROFIL.studiengang }),
+  // AC-22: the form offers a dropdown starting at 2009, but validation keeps the wider 1990 floor –
+  // EC-11's pre-2009 values (from the abschlussjahr migration) must still save unchanged.
   anfangsjahr: z
     .string()
     .trim()
@@ -56,9 +56,15 @@ export const profilEingabe = z.object({
     .trim()
     .refine((wert) => wert === "" || /^https:\/\/(www\.)?linkedin\.com\/\S+$/.test(wert), { error: MELDUNGEN_PROFIL.linkedin })
     .transform(LEER_ZU_NULL),
+  instagram: z
+    .string()
+    .trim()
+    .refine((wert) => wert === "" || /^https:\/\/(www\.)?instagram\.com\/\S+$/.test(wert), { error: MELDUNGEN_PROFIL.instagram })
+    .transform(LEER_ZU_NULL),
   stadtSichtbar: z.boolean(),
   berufSichtbar: z.boolean(),
   linkedinSichtbar: z.boolean(),
+  instagramSichtbar: z.boolean(),
 })
 
 export type ProfilFormularWerte = z.input<typeof profilEingabe>

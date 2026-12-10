@@ -10,10 +10,12 @@ const profil: Profil = {
   kurzvorstellung: "Hallo!",
   interessen: ["Social Media"],
   linkedin: "https://www.linkedin.com/in/lea",
+  instagram: "https://www.instagram.com/lea",
   fotoPfad: null,
   stadtSichtbar: false,
   berufSichtbar: true,
   linkedinSichtbar: false,
+  instagramSichtbar: false,
 }
 
 describe("istVollstaendig", () => {
@@ -30,6 +32,7 @@ describe("sichtbareFelder", () => {
     const sicht = sichtbareFelder(profil)
     expect(sicht.stadt).toBeNull()
     expect(sicht.linkedin).toBeNull()
+    expect(sicht.instagram).toBeNull()
     expect(sicht.beruf).toBe("Social Media Managerin")
     expect(sicht).not.toHaveProperty("stadtSichtbar")
   })

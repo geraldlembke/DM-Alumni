@@ -10,9 +10,11 @@ const gueltig: ProfilFormularWerte = {
   kurzvorstellung: "",
   interessen: ["UX", "ux"],
   linkedin: "",
+  instagram: "",
   stadtSichtbar: false,
   berufSichtbar: true,
   linkedinSichtbar: true,
+  instagramSichtbar: true,
 }
 
 function fehlerAn(werte: Partial<ProfilFormularWerte>) {
@@ -53,6 +55,11 @@ describe("profilEingabe", () => {
     expect(fehlerAn({ linkedin: "https://evil.example/linkedin.com" })).toEqual(["linkedin"])
     expect(fehlerAn({ linkedin: "https://linkedin.com/in/lea" })).toEqual([])
     expect(fehlerAn({ interessen: ["x"] })).toEqual(["interessen"])
+  })
+
+  it("prüft den Instagram-Link (AC-37)", () => {
+    expect(fehlerAn({ instagram: "https://evil.example/instagram.com" })).toEqual(["instagram"])
+    expect(fehlerAn({ instagram: "https://instagram.com/lea" })).toEqual([])
   })
 })
 

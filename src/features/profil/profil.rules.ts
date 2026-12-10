@@ -13,29 +13,48 @@ export type Profil = {
   kurzvorstellung: string | null
   interessen: string[]
   linkedin: string | null
+  instagram: string | null
   fotoPfad: string | null
   stadtSichtbar: boolean
   berufSichtbar: boolean
   linkedinSichtbar: boolean
+  instagramSichtbar: boolean
 }
 
 export const MAX_INTERESSEN = 10
+
+/** AC-22: the year studies began – at most next year (people who start soon). */
+export function hoechstesAnfangsjahr(heute = new Date()) {
+  return heute.getFullYear() + 1
+}
+
+/** AC-22: the dropdown starts at the first MMK/MPG cohort. */
+export const JAHRGANG_MIN = 2009
+
+/** AC-22, EC-11: selectable years, newest first; a saved year before 2009 stays choosable, at the end. */
+export function jahrgangOptionen(aktuell: number | null, heute = new Date()): number[] {
+  const jahre: number[] = []
+  for (let jahr = hoechstesAnfangsjahr(heute); jahr >= JAHRGANG_MIN; jahr--) jahre.push(jahr)
+  if (aktuell !== null && aktuell < JAHRGANG_MIN) jahre.push(aktuell)
+  return jahre
+}
 
 /** Required fields from AC-2; the dashboard's profile hint (PROJ-5 AC-6) uses the same rule. */
 export function istVollstaendig(p: Pick<Profil, "vorname" | "nachname" | "studiengang" | "anfangsjahr">): boolean {
   return Boolean(p.vorname && p.nachname && p.studiengang && p.anfangsjahr)
 }
 
-export type SichtbaresProfil = Omit<Profil, "stadtSichtbar" | "berufSichtbar" | "linkedinSichtbar">
+export type SichtbaresProfil = Omit<Profil, "stadtSichtbar" | "berufSichtbar" | "linkedinSichtbar" | "instagramSichtbar">
 
 /** AC-7, AC-9: the profile as other members see it – the same rule as the view profile_fuer_mitglieder. */
 export function sichtbareFelder(p: Profil): SichtbaresProfil {
-  const { stadtSichtbar, berufSichtbar, linkedinSichtbar, ...rest } = p
+  const { stadtSichtbar, berufSichtbar, linkedinSichtbar, instagramSichtbar, ...rest } = p
   return {
     ...rest,
     stadt: stadtSichtbar ? p.stadt : null,
     beruf: berufSichtbar ? p.beruf : null,
     linkedin: linkedinSichtbar ? p.linkedin : null,
+    instagram: instagramSichtbar ? p.instagram : null,
   }
 }
 

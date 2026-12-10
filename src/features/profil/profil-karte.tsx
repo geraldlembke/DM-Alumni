@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { erkenneStadt, KLEINE_ORTE_RAT } from "@/lib/staedte.rules"
 import { initialen, type SichtbaresProfil } from "./profil.rules"
 
-export type PrivatesFeld = "stadt" | "beruf" | "linkedin"
+export type PrivatesFeld = "stadt" | "beruf" | "linkedin" | "instagram"
 
 // A profile as a card. Other members (and the preview, AC-9) get only the visible fields;
 // the own view passes all fields and marks the ones only the member sees (AC-7).
@@ -97,6 +97,17 @@ export function ProfilKarte({
                   LinkedIn-Profil
                 </a>
                 {privat("linkedin")}
+              </dd>
+            </div>
+          )}
+          {profil.instagram && (
+            <div>
+              <dt className="sr-only">Instagram</dt>
+              <dd>
+                <a href={profil.instagram} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">
+                  Instagram-Profil
+                </a>
+                {privat("instagram")}
               </dd>
             </div>
           )}

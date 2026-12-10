@@ -32,7 +32,7 @@ import { FotoFeld, type FotoWert } from "./foto-feld"
 import { InteressenFeld } from "./interessen-feld"
 import { ProfilKarte } from "./profil-karte"
 import { fotoEntwurfVerwerfen, profilSpeichern, type ProfilZustand } from "./profil.actions"
-import { interessenBereinigen, sichtbareFelder, type Profil } from "./profil.rules"
+import { interessenBereinigen, jahrgangOptionen, sichtbareFelder, type Profil } from "./profil.rules"
 import { profilEingabe, type ProfilDaten, type ProfilFormularWerte } from "./profil.schema"
 
 const MAX_KURZ = 500
@@ -42,6 +42,8 @@ const profilSpeichernAbgesichert = abgesichert(profilSpeichern)
 const HINWEIS_KURZ = "Ein paar Sätze über dich machen es leichter, dich anzuschreiben. Bitte keine sensiblen Angaben wie Gesundheit oder Religion."
 const HINWEIS_WOHNORT = "Nur die Stadt, keine Adresse – so finden dich Mitglieder in deiner Nähe."
 const HINWEIS_INTERESSEN = "Andere sehen sofort, worüber ihr euch austauschen könnt. Mit Enter oder „Hinzufügen“ übernehmen. Bis zu 10 Schlagworte."
+// AC-38: MPG-Alumni-Arbeit ist aktuell im Aufbau; das Sternchen neben der Option führt hierher.
+const HINWEIS_MPG = "* MPG-Alumni werden aktuell in der Text- und Aufbauphase aufgrund beschränkter Organisationsressourcen noch nicht berücksichtigt."
 
 function startwerte(p: Profil | null): ProfilFormularWerte {
   return {
@@ -54,9 +56,11 @@ function startwerte(p: Profil | null): ProfilFormularWerte {
     kurzvorstellung: p?.kurzvorstellung ?? "",
     interessen: p?.interessen ?? [],
     linkedin: p?.linkedin ?? "",
+    instagram: p?.instagram ?? "",
     stadtSichtbar: p?.stadtSichtbar ?? false,
     berufSichtbar: p?.berufSichtbar ?? true,
     linkedinSichtbar: p?.linkedinSichtbar ?? true,
+    instagramSichtbar: p?.instagramSichtbar ?? true,
   }
 }
 
@@ -74,20 +78,22 @@ function alsProfil(w: ProfilFormularWerte, fotoPfad: string | null): Profil {
     kurzvorstellung: leerZuNull(w.kurzvorstellung),
     interessen: interessenBereinigen(w.interessen),
     linkedin: leerZuNull(w.linkedin),
+    instagram: leerZuNull(w.instagram),
     fotoPfad,
     stadtSichtbar: w.stadtSichtbar,
     berufSichtbar: w.berufSichtbar,
     linkedinSichtbar: w.linkedinSichtbar,
+    instagramSichtbar: w.instagramSichtbar,
   }
 }
 
 function alsFormData(w: ProfilFormularWerte) {
   const daten = new FormData()
-  for (const name of ["vorname", "nachname", "studiengang", "anfangsjahr", "beruf", "stadt", "kurzvorstellung", "linkedin"] as const) {
+  for (const name of ["vorname", "nachname", "studiengang", "anfangsjahr", "beruf", "stadt", "kurzvorstellung", "linkedin", "instagram"] as const) {
     daten.append(name, String(w[name] ?? ""))
   }
   for (const i of w.interessen) daten.append("interessen", i)
-  for (const name of ["stadtSichtbar", "berufSichtbar", "linkedinSichtbar"] as const) {
+  for (const name of ["stadtSichtbar", "berufSichtbar", "linkedinSichtbar", "instagramSichtbar"] as const) {
     if (w[name]) daten.append(name, "on")
   }
   return daten
@@ -155,7 +161,7 @@ export function ProfilFormular({
   }
 
   function textfeld(
-    name: "vorname" | "nachname" | "anfangsjahr" | "beruf" | "stadt" | "linkedin",
+    name: "vorname" | "nachname" | "beruf" | "stadt" | "linkedin" | "instagram",
     label: string,
     beispiel: string,
     extra: { pflicht?: boolean; hinweis?: string; autoComplete?: string; inputMode?: "numeric" | "url"; vorschlaege?: string; zusatz?: string } = {}
@@ -179,7 +185,7 @@ export function ProfilFormular({
   }
 
   function sichtbar(
-    name: "stadtSichtbar" | "berufSichtbar" | "linkedinSichtbar",
+    name: "stadtSichtbar" | "berufSichtbar" | "linkedinSichtbar" | "instagramSichtbar",
     label: string,
     status: { an: string; aus: string } = { an: "Sichtbar für alle eingeloggten Mitglieder", aus: "Nur für dich sichtbar" }
   ) {
@@ -239,7 +245,14 @@ export function ProfilFormular({
             control={form.control}
             name="studiengang"
             render={({ field }) => (
-              <RadioGroup value={field.value} onValueChange={field.onChange} onBlur={field.onBlur} aria-required className="flex gap-2">
+              <RadioGroup
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                aria-required
+                aria-describedby="studiengang-mpg-hinweis"
+                className="flex gap-2"
+              >
                 {(["MMK", "MPG"] as const).map((s) => (
                   <Label
                     key={s}
@@ -250,7 +263,8 @@ export function ProfilFormular({
                     )}
                   >
                     <RadioGroupItem id={`studiengang-${s}`} value={s} className="border-current text-current" />
-                    {s}
+                    {/* AC-38: the asterisk points to the footnote about MPG's limited support right now. */}
+                    {s === "MPG" ? "MPG *" : s}
                   </Label>
                 ))}
               </RadioGroup>
@@ -261,13 +275,45 @@ export function ProfilFormular({
               {fehler("studiengang")}
             </p>
           )}
+          <p id="studiengang-mpg-hinweis" className="pl-5 text-xs text-muted-foreground">
+            {HINWEIS_MPG}
+          </p>
         </fieldset>
 
-        {textfeld("anfangsjahr", "Jahrgang (Studienbeginn)", "z. B. 2024", {
-          pflicht: true,
-          inputMode: "numeric",
-          hinweis: "Das Jahr, in dem du dein Studium begonnen hast.",
-        })}
+        {/* AC-22: a dropdown from 2009 (first MMK/MPG cohort), newest year first; EC-11 keeps an older saved value selectable. */}
+        <Controller
+          control={form.control}
+          name="anfangsjahr"
+          render={({ field }) => (
+            <Feld
+              id="anfangsjahr"
+              label="Jahrgang (Studienbeginn)"
+              pflicht
+              hinweis="Das Jahr, in dem du dein Studium begonnen hast."
+              fehler={fehler("anfangsjahr")}
+            >
+              <select
+                id="anfangsjahr"
+                aria-required
+                aria-invalid={Boolean(fehler("anfangsjahr"))}
+                aria-describedby={beschreibung("anfangsjahr", fehler("anfangsjahr"), "Das Jahr, in dem du dein Studium begonnen hast.")}
+                className={feldKlassen}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              >
+                <option value="" disabled>
+                  Bitte wählen
+                </option>
+                {jahrgangOptionen(profil?.anfangsjahr ?? null).map((jahr) => (
+                  <option key={jahr} value={jahr}>
+                    {jahr}
+                  </option>
+                ))}
+              </select>
+            </Feld>
+          )}
+        />
       </div>
 
       {/* AC-26, AC-27: the voluntary details that help the right people find you, set apart by a heading and a rule. */}
@@ -343,6 +389,10 @@ export function ProfilFormular({
         <div className="grid content-start gap-2">
           {textfeld("linkedin", "LinkedIn", "z. B. https://www.linkedin.com/in/lea-weber", { inputMode: "url" })}
           {sichtbar("linkedinSichtbar", "LinkedIn zeigen")}
+        </div>
+        <div className="grid content-start gap-2">
+          {textfeld("instagram", "Instagram", "z. B. https://www.instagram.com/lea.weber", { inputMode: "url" })}
+          {sichtbar("instagramSichtbar", "Instagram zeigen")}
         </div>
       </div>
 
