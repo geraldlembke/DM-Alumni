@@ -43,7 +43,7 @@ const HINWEIS_KURZ = "Ein paar Sätze über dich machen es leichter, dich anzusc
 const HINWEIS_WOHNORT = "Nur die Stadt, keine Adresse – so finden dich Mitglieder in deiner Nähe."
 const HINWEIS_INTERESSEN = "Andere sehen sofort, worüber ihr euch austauschen könnt. Mit Enter oder „Hinzufügen“ übernehmen. Bis zu 10 Schlagworte."
 // AC-38: MPG-Alumni-Arbeit ist aktuell im Aufbau; das Sternchen neben der Option führt hierher.
-const HINWEIS_MPG = "* MPG-Alumni werden aktuell in der Text- und Aufbauphase aufgrund beschränkter Organisationsressourcen noch nicht berücksichtigt."
+const HINWEIS_MPG = "* MPG-Alumni werden aktuell in der Test- und Aufbauphase noch nicht berücksichtigt."
 
 function startwerte(p: Profil | null): ProfilFormularWerte {
   return {
