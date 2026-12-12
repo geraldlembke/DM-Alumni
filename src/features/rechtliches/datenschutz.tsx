@@ -60,7 +60,7 @@ export function Datenschutz() {
         <p>
           Meldest du eine Person wegen Belästigung, speichern wir Grund, Zeitpunkt, den Chat und wer gemeldet hat und wer gemeldet wurde. Die Moderation
           bekommt die Meldung per E-Mail über den Versanddienst Brevo; die gemeldete Person erfährt nicht, wer gemeldet hat (Art. 6 Abs. 1 lit. f DSGVO).
-          Aufbewahrung: <Platzhalter>[Frist, z. B. 6 Monate nach Bearbeitung]</Platzhalter>.
+          Aufbewahrung: 6 Monate nach Bearbeitung, danach wird die Meldung gelöscht.
         </p>
       </Abschnitt>
 
