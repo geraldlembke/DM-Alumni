@@ -2,7 +2,7 @@
 // the real details go in here – and the texts are checked by a lawyer (docs/privacy.md → Offene Punkte).
 
 /** Shown on all three pages until the real details are in. Set to false once they are. */
-export const BEISPIELTEXT = true
+export const BEISPIELTEXT = false
 
 export const ANBIETER = {
   name: "Prof. Dr. Gerald Lembke",
@@ -12,11 +12,11 @@ export const ANBIETER = {
   email: "Gerald.Lembke@dhbw.de",
 } as const
 
-export const HOSTING = "[Hosting-Anbieter und Serverstandort – wird beim Livegang festgelegt]"
+export const HOSTING = "Hostinger International Ltd., Serverstandort Frankfurt am Main, Deutschland"
 
 export const AUFSICHTSBEHOERDE = {
   name: "Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg",
   web: "https://www.baden-wuerttemberg.datenschutz.de",
 } as const
 
-export const STAND = "17. November 2026"
+export const STAND = "12. Dezember 2026"
