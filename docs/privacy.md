@@ -19,7 +19,7 @@
 
 | Zweck | Daten | Wessen | Rechtsgrundlage | Aufbewahrung | Beteiligte Dienste |
 |-------|-------|--------|-----------------|--------------|--------------------|
-| Benutzerkonten betreiben (PROJ-2) | E-Mail, Passwort-Hash, Bestätigungs- und Anmeldezeitpunkte, Zeitpunkt der Zustimmung zu den Nutzungsbedingungen | registrierte Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft) | bis zur Kontolöschung | Supabase (EU) |
+| Benutzerkonten betreiben (PROJ-2) | E-Mail, Passwort-Hash, Bestätigungs- und Anmeldezeitpunkte, Zeitpunkt der Zustimmung zu den Nutzungsbedingungen | registrierte Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft) | bis zur Kontolöschung | Supabase (EU), Brevo (Bestätigungs- und Passwort-Mail) |
 | Schutz vor Passwort-Raten und Bots (PROJ-2) | Hash von E-Mail bzw. IP, Zähler, Ablaufzeit; beim Bot-Schutz IP und Browser-Merkmale | alle, die sich anmelden oder registrieren | Art. 6 Abs. 1 lit. f DSGVO (Schutz der Konten) | Zähler 15 Min. bzw. 1 Stunde | Supabase (EU), Cloudflare Turnstile |
 | Chats und Gruppenchats (PROJ-7) | Nachrichten (Text), Teilnahmen, Rollen, Beitrittsanfragen, Lesestand, Löschzeitpunkt je Teilnahme, Zeitpunkt der Bestätigung des Chat-Hinweises | Mitglieder | Art. 6 Abs. 1 lit. b DSGVO (Austausch ist Zweck der Mitgliedschaft) | solange der Chat besteht; bei Kontolöschung werden Nachrichten anonymisiert („Ehemaliges Mitglied"), Einzelchats ohne verbleibende Konten gelöscht | Supabase (EU) |
 | Gruppenbilder (PROJ-7) | Bild der Gruppe (verkleinert, ohne Metadaten), wer es hochgeladen hat | Verwalter der Gruppe; auf Bildern evtl. weitere Personen | Art. 6 Abs. 1 lit. b DSGVO (Austausch ist Zweck der Mitgliedschaft); abgebildete Dritte: Einverständnis holt der Verwalter ein (Hinweis beim Hochladen) | bis ein Verwalter das Bild ersetzt, entfernt oder die Gruppe löscht | Supabase (EU): Storage |
@@ -38,7 +38,7 @@
 |--------|--------------------|--------|--------------------|---------------------------------|
 | Supabase | alle App-Daten: Konten, Profile, Fotos, später Chats | eu-central-1 (Frankfurt), Testprojekt am 2026-11-16 geprüft; Live-Projekt noch nicht angelegt | ☐ | US-Unternehmen, Hosting in der EU |
 | Cloudflare (Turnstile) | IP und Browser-Merkmale beim Anmelden und Registrieren | weltweit | ☐ | US-Unternehmen (EU-US Data Privacy Framework prüfen) |
-| Brevo | Mails: Meldungen an die Moderation (PROJ-7), später auch Bestätigungs- und Passwort-Mails | EU (Frankreich) | ☐ | nein |
+| Brevo | Mails: Bestätigungs- und Passwort-Mail (PROJ-2), Meldungen an die Moderation (PROJ-7) | EU (Frankreich) | ☐ | nein |
 | Hostinger | Anfragen, Server-Logs | EU, Rechenzentrum beim Buchen wählen (gewählt 2026-12-07) | ☐ | nein, wenn EU-Rechenzentrum |
 
 ## Betroffenenrechte – wie die Plattform sie erfüllt

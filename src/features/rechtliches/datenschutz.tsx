@@ -28,7 +28,8 @@ export function Datenschutz() {
         <p>
           Für die Mitgliedschaft speichern wir deine E-Mail-Adresse, dein Passwort (nur verschlüsselt als Hash), den Zeitpunkt der Bestätigung und deine
           Zustimmung zu den Nutzungsbedingungen. Rechtsgrundlage ist die Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO). Damit du angemeldet bleibst, setzen wir
-          ein technisch notwendiges Anmelde-Cookie.
+          ein technisch notwendiges Anmelde-Cookie. Die Bestätigungs-Mail bei der Registrierung und die Mail bei „Passwort vergessen“ verschickt für uns der
+          Versanddienst Brevo.
         </p>
         <p>
           Zum Schutz vor Passwort-Raten zählen wir fehlgeschlagene Anmeldungen (gespeichert nur als unkenntlicher Hash von E-Mail bzw. IP, gelöscht nach 15
