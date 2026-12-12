@@ -1,4 +1,4 @@
-import { Abschnitt, Platzhalter, RechtlicheSeite } from "./rechtliche-seite"
+import { Abschnitt, RechtlicheSeite } from "./rechtliche-seite"
 import { ANBIETER, AUFSICHTSBEHOERDE, HOSTING, STAND } from "./rechtliches.content"
 
 // PROJ-1 AC-22: an example privacy policy derived from docs/privacy.md. Not legal advice – a lawyer checks
@@ -8,15 +8,15 @@ export function Datenschutz() {
     <RechtlicheSeite titel="Datenschutz" intro="Welche Daten digital.connect über dich verarbeitet, wozu, wie lange – und welche Rechte du hast.">
       <Abschnitt titel="1. Verantwortlich">
         <p>
-          <Platzhalter>{ANBIETER.name}</Platzhalter>, {ANBIETER.rolle}, <Platzhalter>{ANBIETER.strasse}</Platzhalter>,{" "}
-          <Platzhalter>{ANBIETER.ort}</Platzhalter>, E-Mail: <a href={`mailto:${ANBIETER.email}`}>{ANBIETER.email}</a>
+          {ANBIETER.name}, {ANBIETER.rolle}, {ANBIETER.strasse}, {ANBIETER.ort}, E-Mail:{" "}
+          <a href={`mailto:${ANBIETER.email}`}>{ANBIETER.email}</a>
         </p>
       </Abschnitt>
 
       <Abschnitt titel="2. Wenn du die Website besuchst">
         <p>
           Beim Aufruf verarbeitet unser Hosting-Anbieter technisch nötige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, damit die Seite ausgeliefert
-          und vor Angriffen geschützt werden kann (Art. 6 Abs. 1 lit. f DSGVO). Hosting: <Platzhalter>{HOSTING}</Platzhalter>.
+          und vor Angriffen geschützt werden kann (Art. 6 Abs. 1 lit. f DSGVO). Hosting: {HOSTING}.
         </p>
         <p>
           Wir nutzen keine Tracking- oder Werbe-Cookies und keine Analyse-Werkzeuge. Schriften und Video liegen auf unserem eigenen Server; beim Besuch wird
@@ -76,9 +76,7 @@ export function Datenschutz() {
           <li>Supabase (Datenbank, Anmeldung, Speicher) – Server in Frankfurt am Main (EU)</li>
           <li>Cloudflare (Turnstile, Schutz vor Bots) – Daten können in die USA übermittelt werden; Grundlage ist das EU-US Data Privacy Framework</li>
           <li>Brevo (Versand von E-Mails) – Server in der EU</li>
-          <li>
-            Hosting: <Platzhalter>{HOSTING}</Platzhalter>
-          </li>
+          <li>Hosting: {HOSTING}</li>
         </ul>
         <p>Mit allen schließen wir Verträge zur Auftragsverarbeitung (Art. 28 DSGVO). Eine Weitergabe zu Werbezwecken gibt es nicht.</p>
       </Abschnitt>

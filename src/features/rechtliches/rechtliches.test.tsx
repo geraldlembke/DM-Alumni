@@ -12,19 +12,20 @@ describe("Beispielseiten Impressum, Datenschutz, Kontakt (PROJ-1 AC-21 bis AC-23
     ["Impressum", Impressum],
     ["Datenschutz", Datenschutz],
     ["Kontakt", Kontakt],
-  ])("%s ist deutlich als Beispieltext gekennzeichnet und nutzt die zentrale E-Mail-Adresse", (titel, Seite) => {
+  ])("%s zeigt keinen Beispieltext-Hinweis mehr und nutzt die zentrale E-Mail-Adresse", (titel, Seite) => {
     render(<Seite />)
     expect(screen.getByRole("heading", { level: 1, name: titel })).toBeInTheDocument()
-    expect(screen.getByRole("note")).toHaveTextContent("Beispieltext – vor dem Livegang durch echte Angaben ersetzen und rechtlich prüfen lassen")
+    expect(screen.queryByRole("note")).not.toBeInTheDocument()
     expect(screen.getAllByRole("link", { name: ANBIETER.email })[0]).toHaveAttribute("href", `mailto:${ANBIETER.email}`)
   })
 
-  it("Impressum nennt Anbieter, Anschrift und Verantwortlichen – als markierte Platzhalter", () => {
+  it("Impressum nennt Anbieter, Anschrift und Verantwortlichen", () => {
     const { container } = render(<Impressum />)
     expect(screen.getByRole("heading", { name: "Angaben gemäß § 5 DDG" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: /Verantwortlich für den Inhalt/ })).toBeInTheDocument()
-    const markiert = [...container.querySelectorAll("mark")].map((m) => m.textContent)
-    expect(markiert).toEqual(expect.arrayContaining([ANBIETER.name, ANBIETER.strasse, ANBIETER.ort]))
+    expect(container.textContent).toContain(ANBIETER.name)
+    expect(container.textContent).toContain(ANBIETER.strasse)
+    expect(container.textContent).toContain(ANBIETER.ort)
     expect(container.textContent).toMatch(/kein offizielles Angebot der DHBW/)
   })
 

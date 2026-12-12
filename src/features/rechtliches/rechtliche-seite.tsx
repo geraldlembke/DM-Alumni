@@ -2,11 +2,6 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { BEISPIELTEXT } from "./rechtliches.content"
 
-/** Marks a placeholder in the running text so nobody overlooks it. */
-export function Platzhalter({ children }: { children: React.ReactNode }) {
-  return <mark className="rounded bg-accent px-1 text-accent-foreground">{children}</mark>
-}
-
 export function Abschnitt({ titel, children }: { titel: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-3">
@@ -26,7 +21,7 @@ export function RechtlicheSeite({ titel, intro, children }: { titel: string; int
         {intro && <p className="mt-5 max-w-[60ch] text-muted-foreground">{intro}</p>}
         {BEISPIELTEXT && (
           <p role="note" className="mt-8 max-w-[75ch] rounded-lg border border-primary bg-accent p-4 text-sm font-medium text-accent-foreground">
-            Beispieltext – vor dem Livegang durch echte Angaben ersetzen und rechtlich prüfen lassen. Markierte Stellen sind Platzhalter.
+            Beispieltext – vor dem Livegang durch echte Angaben ersetzen und rechtlich prüfen lassen.
           </p>
         )}
         <div className="mt-10 grid max-w-[75ch] gap-10">{children}</div>

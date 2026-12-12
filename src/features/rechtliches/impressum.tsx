@@ -1,4 +1,4 @@
-import { Abschnitt, Platzhalter, RechtlicheSeite } from "./rechtliche-seite"
+import { Abschnitt, RechtlicheSeite } from "./rechtliche-seite"
 import { ANBIETER } from "./rechtliches.content"
 
 // PROJ-1 AC-21: Impressum as an example – who runs the platform and how to reach them (§ 5 DDG, § 18 MStV).
@@ -7,13 +7,13 @@ export function Impressum() {
     <RechtlicheSeite titel="Impressum">
       <Abschnitt titel="Angaben gemäß § 5 DDG">
         <p>
-          <Platzhalter>{ANBIETER.name}</Platzhalter>
+          {ANBIETER.name}
           <br />
           {ANBIETER.rolle}
           <br />
-          <Platzhalter>{ANBIETER.strasse}</Platzhalter>
+          {ANBIETER.strasse}
           <br />
-          <Platzhalter>{ANBIETER.ort}</Platzhalter>
+          {ANBIETER.ort}
         </p>
       </Abschnitt>
       <Abschnitt titel="Kontakt">
@@ -22,9 +22,7 @@ export function Impressum() {
         </p>
       </Abschnitt>
       <Abschnitt titel="Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV">
-        <p>
-          <Platzhalter>{ANBIETER.name}</Platzhalter>, Anschrift wie oben.
-        </p>
+        <p>{ANBIETER.name}, Anschrift wie oben.</p>
       </Abschnitt>
       <Abschnitt titel="Hinweis">
         <p>
