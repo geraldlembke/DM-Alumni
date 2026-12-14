@@ -4,18 +4,26 @@ import * as React from "react"
 import { Pause, Play } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+type VerbindungsApi = { saveData?: boolean; effectiveType?: string }
+
 // AC-18: the hero video plays muted in a loop. It can always be paused (WCAG 2.2.2) and does not
-// start on its own when the device asks for reduced motion.
+// start on its own when the device asks for reduced motion – and, for the same reason the autoplay
+// is gated at all (bandwidth), not on a slow or data-saving connection either: the roughly 9 MB file
+// (design.md) would otherwise download unasked on mobile data. No `autoplay`/`preload="auto"` on the
+// element itself, so no browser starts fetching it before this check has run; the poster stands in
+// until the video is actually allowed to play, or the visitor taps the button themselves.
 export function HeroVideo({ beschreibung, className }: { beschreibung: string; className?: string }) {
   const video = React.useRef<HTMLVideoElement>(null)
   const [laeuft, setLaeuft] = React.useState(false)
 
-  // The browser starts it straight from the HTML (autoPlay); only reduced motion stops it again.
   React.useEffect(() => {
     const v = video.current
     if (!v) return
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) v.pause()
-    else if (v.paused) v.play()?.catch(() => {})
+    const wenigerBewegung = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    const verbindung = (navigator as Navigator & { connection?: VerbindungsApi }).connection
+    const langsameVerbindung = verbindung?.saveData || ["slow-2g", "2g", "3g"].includes(verbindung?.effectiveType ?? "")
+    if (wenigerBewegung || langsameVerbindung) return
+    v.play()?.catch(() => {})
   }, [])
 
   function umschalten() {
@@ -31,11 +39,10 @@ export function HeroVideo({ beschreibung, className }: { beschreibung: string; c
         ref={video}
         src="/videos/digital-connect.mp4"
         poster="/videos/digital-connect-poster.jpg"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-label={beschreibung}
         onPlay={() => setLaeuft(true)}
         onPause={() => setLaeuft(false)}

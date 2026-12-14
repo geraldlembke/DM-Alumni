@@ -32,12 +32,12 @@ describe("Hero", () => {
     expect(links[0]).toHaveAttribute("href", "/registrieren")
   })
 
-  it("zeigt ein beschriebenes Video ohne Ton und keine Karten mit Einblicken (AC-18)", () => {
+  it("zeigt ein beschriebenes Video ohne Ton, das von selbst startet, und keine Karten mit Einblicken (AC-18)", () => {
     const { container } = render(<Hero />)
     const video = screen.getByLabelText(hero.videoBeschreibung)
     expect(video.tagName).toBe("VIDEO")
     expect((video as HTMLVideoElement).muted).toBe(true)
-    expect(video).toHaveAttribute("autoplay")
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalled()
     expect(container.querySelector("[aria-hidden='true'] p, [data-demo]")).toBeNull()
     expect(container.textContent).not.toMatch(/Demo|Tom|Praktikum/)
   })
@@ -46,7 +46,17 @@ describe("Hero", () => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia
     render(<Hero />)
     expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
-    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled()
     expect(screen.getByRole("button", { name: "Video abspielen" })).toBeInTheDocument()
+  })
+
+  it("startet nicht von selbst bei Datensparmodus oder langsamer Verbindung", () => {
+    Object.defineProperty(window.navigator, "connection", {
+      configurable: true,
+      value: { saveData: true, effectiveType: "4g" },
+    })
+    render(<Hero />)
+    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
+    expect(screen.getByRole("button", { name: "Video abspielen" })).toBeInTheDocument()
+    Object.defineProperty(window.navigator, "connection", { configurable: true, value: undefined })
   })
 })

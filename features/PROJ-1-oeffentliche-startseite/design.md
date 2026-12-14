@@ -152,3 +152,19 @@ none
 - Die Datenschutzerklärung ist aus `docs/privacy.md` abgeleitet. Ändert sich dort etwas, muss der Text hier nachgezogen werden.
 - Vor dem Livegang: echte Angaben in `rechtliches.content.ts` eintragen, `BEISPIELTEXT` auf `false`, Texte anwaltlich prüfen lassen.
 
+## Erweiterung 2026-12-14: Hero-Video startet nicht bei Datensparmodus oder langsamer Verbindung
+
+Anlass: Seitenladegeschwindigkeitstest auf Live-Seite durch `kinetic-gold-caribou-76.hostingersite.com` nicht möglich
+(403 von Hostinger, siehe Mitteilung an den Nutzer) – die Codebasis wurde trotzdem auf das mit Abstand größte
+Hero-Asset geprüft: `digital-connect.mp4`, ~9 MB, startet laut AC-18/Entscheidungstabelle „direkt beim Laden“.
+
+- `hero-video.tsx` trägt kein `autoplay`-Attribut und kein `preload="auto"` mehr; der Start läuft ausschließlich über
+  `video.play()` in einem Effekt, der zuerst `prefers-reduced-motion` **und jetzt auch** `navigator.connection.saveData`
+  bzw. ein langsames `effectiveType` (`slow-2g`/`2g`/`3g`) prüft. Auf gewöhnlichem WLAN/4G/5G – der weit überwiegende
+  Fall – startet das Video wie bisher sofort und sieht identisch aus; nur bei explizitem Datensparmodus oder einer
+  nachweislich langsamen Verbindung bleibt das Posterbild stehen, bis der Button „Video abspielen“ angetippt wird.
+- AC-18 ändert sich dadurch nicht (Video, Ton aus, Schleife, jederzeit anhaltbar, kein Start bei „Bewegung
+  reduzieren“) – es kommt nur eine weitere, im selben Sinn begründete Bedingung hinzu.
+- `navigator.connection` ist nicht in jedem Browser vorhanden (u. a. nicht in Safari); dort greift nur die
+  Prüfung auf `prefers-reduced-motion`, das Verhalten ist wie zuvor.
+
