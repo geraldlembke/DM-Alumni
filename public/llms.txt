@@ -1,0 +1,30 @@
+# digital.connect
+
+> Alumni-Netzwerk der DHBW Mannheim für die Studiengänge MMK (Medienmanagement und Kommunikation)
+> und MPG (Medienproduktion und -gestaltung) der Digitalen Medien. Verbindet aktuelle Studierende
+> und Alumni über den gemeinsamen Studienhintergrund: Menschen finden, in Kontakt bleiben, Wissen
+> teilen.
+
+Betrieben privat von Prof. Dr. Gerald Lembke, Studiengangsleitung Digitale Medien (MMK) an der
+DHBW Mannheim. Kein offizielles Angebot der DHBW Mannheim.
+
+## Für wen
+
+- Aktuelle Studierende der Studiengänge MMK und MPG
+- Alumni dieser Studiengänge
+
+Der Zugang ist nicht öffentlich einsehbar: eine Registrierung mit E-Mail-Adresse ist nötig, der
+Link zur Website wird nur an Studis und Alumni weitergegeben.
+
+## Kernfunktionen
+
+- Mitgliederverzeichnis mit Karte, um Alumni und Studis zu finden und direkt zu kontaktieren
+- Chats und Gruppenchats in Echtzeit
+- Beiträge: Alumni-Stories und Tipps, nach Thema sortiert
+- Eigenes Profil mit Studiengang, Jahrgang, Beruf, Interessen – Sichtbarkeit je Feld selbst gewählt
+
+## Wichtige Seiten
+
+- /impressum – Anbieterkennzeichnung
+- /datenschutz – Datenschutzerklärung
+- /kontakt – Kontaktmöglichkeit

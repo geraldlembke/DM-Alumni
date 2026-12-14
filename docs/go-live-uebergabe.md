@@ -49,7 +49,7 @@ Es gibt **drei Orte**, an denen Werte landen, und **keiner davon ist eine Datei 
 Hinweise:
 - Der **API-Schlüssel** und der **SMTP-Schlüssel** von Brevo sind zwei verschiedene Schlüssel. Der API-Schlüssel ist für die App (Meldungen an die Moderation), der SMTP-Schlüssel ist für Supabase (Bestätigungs- und Passwort-Mails).
 - Gibt es im Live-Projekt den Reiter „Legacy API Keys“ nicht, gehen auch die neuen Schlüssel: „Publishable key“ (`sb_publishable_…`) statt anon, „Secret key“ (`sb_secret_…`) statt service_role. Am Starttag mit einer Anmeldung prüfen.
-- `NEXT_PUBLIC_SITE_URL` liest der Code derzeit nicht. Die Adresse in den Mail-Links kommt aus Supabase (*URL Configuration* → Site URL). Die Variable trotzdem setzen, damit sie dokumentiert ist; sie schadet nicht.
+- `NEXT_PUBLIC_SITE_URL` steckt seit 2026-12-14 in Metadaten, robots.txt und sitemap.xml (`src/lib/site.ts`); bis sie hier gesetzt ist, läuft alles weiter über die vorläufige Hostinger-Adresse. Die Adresse in den Mail-Links kommt weiterhin aus Supabase (*URL Configuration* → Site URL).
 - Werte mit `NEXT_PUBLIC_` werden beim **Build** in die Seite eingebaut. Ändert sich einer, reicht ein Neustart nicht: Hostinger muss neu bauen (Redeploy).
 - Kein Wert wird per Mail oder Chat verschickt. Er kopiert jeden Wert selbst aus dem einen Fenster ins andere.
 
